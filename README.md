@@ -104,7 +104,7 @@ Frontend pendiente, esta en preparacion del stack en este momento
 
 ---
 
-## Cómo contribuir / Definición de terminado
+## Cómo contribuir 
 
 1. Compila (`mvn -q verify`) y el servidor arranca.
 2. Endpoints probados con tests o ejemplos curl documentados.
