@@ -7,7 +7,7 @@ Plataforma de streaming musical para proyecto de BD.
 ```
 udfy/
 ├── backend/        # API REST (Spring Boot 4.1.x, Java 21, PostgreSQL/Supabase)
-└── frontend/       # Frontend (pendiente de implementar)
+└── frontend/       # Frontend (React + Vite)
 ```
 
 ---
