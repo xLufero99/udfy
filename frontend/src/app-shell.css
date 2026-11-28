@@ -30,6 +30,11 @@
   gap: 8px;
 }
 
+.shell-nav__btn--activo {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+}
+
 .shell-main {
   flex: 1;
   display: flex;

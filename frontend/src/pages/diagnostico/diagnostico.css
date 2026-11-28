@@ -1,4 +1,5 @@
-/* Pantalla de diagnóstico del cliente HTTP (N1). Prefijo "dg-". Fondo negro, botones blancos. */
+/* Pantalla de diagnóstico del cliente HTTP (N1). Prefijo "dg-".
+   Usa el sistema visual existente: variables de src/index.css y componentes de components/ui. */
 
 .dg-page {
   flex: 1;
@@ -11,40 +12,32 @@
   flex-direction: column;
   gap: 20px;
   text-align: left;
-  background: #000;
-  color: #fff;
 }
 
 /* ---------- Cabecera ---------- */
 
 .dg-header h1 {
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   font-size: 32px;
   letter-spacing: -0.5px;
-  color: #fff;
+  color: var(--text-h);
 }
 
 .dg-header p {
   margin: 0;
   max-width: 72ch;
-  color: #c9c9c9;
 }
 
 .dg-header code {
   font-family: var(--mono);
   font-size: 14px;
-  padding: 2px 6px;
-  border-radius: 4px;
-  background: #1c1c1c;
-  color: #fff;
 }
 
 /* ---------- Paneles ---------- */
 
 .dg-panel {
-  border: 1px solid #262626;
+  border: 1px solid var(--border);
   border-radius: 12px;
-  background: #080808;
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -54,7 +47,7 @@
 .dg-panel h2 {
   margin: 0;
   font-size: 18px;
-  color: #fff;
+  color: var(--text-h);
 }
 
 /* ---------- Datos de configuración ---------- */
@@ -67,16 +60,14 @@
 }
 
 .dg-datos dt {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  color: #8a8a8a;
+  font-size: 13px;
+  color: var(--text);
 }
 
 .dg-datos dd {
   margin: 4px 0 0;
   font-size: 15px;
-  color: #fff;
+  color: var(--text-h);
   overflow-wrap: anywhere;
 }
 
@@ -104,7 +95,7 @@
 
 .dg-label {
   font-size: 14px;
-  color: #e6e6e6;
+  color: var(--text-h);
 }
 
 .dg-input {
@@ -113,21 +104,17 @@
   padding: 8px 12px;
   min-height: 40px;
   border-radius: 8px;
-  border: 1px solid #333;
-  background: #111;
-  color: #fff;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
   box-sizing: border-box;
   width: 100%;
 }
 
-.dg-input::placeholder {
-  color: #6f6f6f;
-}
-
 .dg-input:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--accent);
   outline-offset: 1px;
-  border-color: #fff;
+  border-color: var(--accent);
 }
 
 .dg-input-group {
@@ -151,8 +138,8 @@
   padding: 10px 12px;
   border-radius: 8px;
   border: 1px solid #e5484d;
-  background: rgba(229, 72, 77, 0.14);
-  color: #ffd7d8;
+  background: rgba(229, 72, 77, 0.1);
+  color: var(--text-h);
 }
 
 /* ---------- Pruebas ---------- */
@@ -188,7 +175,7 @@
 .dg-prueba__descripcion {
   font-size: 13px;
   font-weight: 400;
-  opacity: 0.75;
+  color: var(--text);
 }
 
 /* ---------- Resultado ---------- */
@@ -208,54 +195,52 @@
 
 .dg-resultado__ruta {
   font-size: 15px;
-  color: #fff;
+  color: var(--text-h);
 }
 
 .dg-resultado__tiempo {
   font-size: 13px;
-  color: #8a8a8a;
+  color: var(--text);
 }
 
 .dg-badge {
   display: inline-block;
-  padding: 2px 10px;
+  padding: 1px 10px;
   border-radius: 999px;
-  font-size: 13px;
-  font-weight: 700;
-  border: 1px solid #333;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  color: var(--text-h);
 }
 
 .dg-badge--green {
-  background: rgba(48, 164, 108, 0.18);
-  border-color: #30a46c;
-  color: #b7f0d0;
+  background: rgba(48, 164, 108, 0.12);
+  border-color: rgba(48, 164, 108, 0.5);
 }
 
 .dg-badge--amber {
-  background: rgba(245, 165, 36, 0.18);
-  border-color: #f5a524;
-  color: #ffe0b0;
+  background: rgba(245, 165, 36, 0.12);
+  border-color: rgba(245, 165, 36, 0.5);
 }
 
 .dg-badge--red {
-  background: rgba(229, 72, 77, 0.18);
-  border-color: #e5484d;
-  color: #ffd0d2;
+  background: rgba(229, 72, 77, 0.12);
+  border-color: rgba(229, 72, 77, 0.5);
 }
 
 .dg-resultado__mensaje {
   margin: 0;
   font-size: 16px;
-  color: #fff;
+  color: var(--text-h);
 }
 
 .dg-resultado__intercepcion {
   margin: 0;
   padding: 10px 12px;
   font-size: 14px;
-  color: #cfcfcf;
-  background: #101010;
-  border-left: 3px solid #fff;
+  color: var(--text);
+  background: var(--accent-bg);
+  border-left: 3px solid var(--accent-border);
   border-radius: 0 8px 8px 0;
 }
 
@@ -265,64 +250,13 @@
   max-height: 320px;
   overflow: auto;
   border-radius: 8px;
-  border: 1px solid #262626;
-  background: #0d0d0d;
-  color: #d8d8d8;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  color: var(--text-h);
   font-family: var(--mono);
   font-size: 13px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-}
-
-/* ---------- Botones y estados de la biblioteca de UI ---------- */
-
-.dg-page .ui-btn {
-  background: #fff;
-  color: #000;
-  border-color: #fff;
-}
-
-.dg-page .ui-btn:hover:not(:disabled) {
-  background: #e4e4e4;
-  border-color: #e4e4e4;
-  color: #000;
-}
-
-.dg-page .ui-btn:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 2px;
-}
-
-.dg-page .ui-btn--ghost {
-  background: transparent;
-  color: #fff;
-  border-color: #3d3d3d;
-}
-
-.dg-page .ui-btn--ghost:hover:not(:disabled) {
-  background: #1a1a1a;
-  border-color: #6a6a6a;
-  color: #fff;
-}
-
-.dg-page .ui-state {
-  border-color: #333;
-}
-
-.dg-page .ui-state__title {
-  color: #fff;
-}
-
-.dg-page .ui-state__message {
-  color: #c9c9c9;
-}
-
-.dg-page .ui-skeleton {
-  background: #1c1c1c;
-}
-
-.dg-page .ui-skeleton::after {
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.07), transparent);
 }
 
 /* ---------- Responsive ---------- */

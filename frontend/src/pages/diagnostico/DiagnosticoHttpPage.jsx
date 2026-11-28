@@ -266,7 +266,7 @@ export default function DiagnosticoHttpPage() {
               />
               <button
                 type="button"
-                className="ui-btn dg-btn-ghost"
+                className="ui-btn"
                 onClick={() => setVerPassword((v) => !v)}
                 aria-pressed={verPassword}
               >
@@ -275,7 +275,7 @@ export default function DiagnosticoHttpPage() {
             </div>
           </div>
 
-          <button type="submit" className="ui-btn" disabled={autenticando}>
+          <button type="submit" className="ui-btn ui-btn--primary" disabled={autenticando}>
             {autenticando ? 'Entrando…' : 'Iniciar sesión de prueba'}
           </button>
         </form>
@@ -303,13 +303,13 @@ export default function DiagnosticoHttpPage() {
           <div className="dg-form__acciones">
             <button
               type="button"
-              className="ui-btn"
+              className="ui-btn ui-btn--primary"
               onClick={guardarTokenPegado}
               disabled={!tokenPegado.trim()}
             >
               Guardar token
             </button>
-            <button type="button" className="ui-btn dg-btn-ghost" onClick={borrarToken}>
+            <button type="button" className="ui-btn" onClick={borrarToken}>
               Borrar token
             </button>
           </div>
