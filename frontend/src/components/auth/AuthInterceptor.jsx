@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
-import { onApiError, onSessionExpired } from '../../auth/interceptor.js'
-import { navigateTo, ROUTES } from '../../auth/navigate.js'
+import { onApiError } from '../../auth/interceptor.js'
 import { useToast } from '../ui'
 
 export function AuthInterceptor({ children }) {
@@ -14,16 +13,7 @@ export function AuthInterceptor({ children }) {
       }
       toast.error(error)
     })
-
-    const offSessionExpired = onSessionExpired(() => {
-      toast.error('Tu sesión expiró. Vuelve a iniciar sesión.')
-      navigateTo(ROUTES.login)
-    })
-
-    return () => {
-      offApiError()
-      offSessionExpired()
-    }
+    return offApiError
   }, [toast])
 
   return children

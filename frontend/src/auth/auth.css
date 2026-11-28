@@ -1,0 +1,15 @@
+.au-aviso {
+  margin: 0;
+  padding: 48px 16px;
+  text-align: center;
+}
+
+.au-centro {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 48px 16px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+}

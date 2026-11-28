@@ -24,3 +24,7 @@ dist-ssr
 *.sw?
 
 .env
+
+# Panel de pruebas local (Esto solo es algo que use para ver si no me eche algo jsjs)
+/pruebas.html
+/src/pruebas/
