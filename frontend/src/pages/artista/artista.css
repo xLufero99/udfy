@@ -74,6 +74,40 @@
   flex-shrink: 0;
 }
 
+/* Mis canciones */
+.art-link-btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.art-cancion {
+  grid-template-columns: auto 1fr auto;
+}
+
+.art-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scroll-margin-top: 16px;
+}
+
+.art-editor__titulo {
+  margin: 0;
+  font-size: 20px;
+}
+
+@media (max-width: 480px) {
+  .art-cancion {
+    grid-template-columns: auto 1fr;
+  }
+
+  .art-cancion .adm-row__actions {
+    grid-column: 1 / -1;
+  }
+}
+
 /* Ranking */
 .art-top {
   list-style: none;
