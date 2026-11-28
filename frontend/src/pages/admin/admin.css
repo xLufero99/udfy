@@ -182,6 +182,39 @@
   border-color: #e5484d;
 }
 
+/* Formulario en rejilla: 2 columnas en escritorio, 1 en móvil */
+.adm-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.adm-form-grid .adm-field--full,
+.adm-form-actions {
+  grid-column: 1 / -1;
+}
+
+.adm-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .adm-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .adm-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .adm-form-actions .ui-btn {
+    width: 100%;
+  }
+}
+
 .adm-hint {
   margin: 0;
   font-size: 14px;
