@@ -5,6 +5,24 @@ export function listarArtistas() {
   return authRequest('/artistas')
 }
 
+/** GET /api/artistas/{id} → ArtistaResponse. No existe /api/artistas/me: usar el id_artista del JWT. */
+export function obtenerArtista(idArtista) {
+  return authRequest(`/artistas/${idArtista}`)
+}
+
+/** PUT /api/artistas/me → ArtistaResponse. Solo ARTISTA; el id sale del JWT. */
+export function actualizarMiPerfil({ nombre, pais, edad, idGenero }) {
+  return authRequest('/artistas/me', {
+    method: 'PUT',
+    body: JSON.stringify({ nombre, pais, edad, idGenero }),
+  })
+}
+
+/** GET /api/artistas/me/top-canciones?limit= → TopCancionResponse[]. Solo ARTISTA. limit 1..50. */
+export function misTopCanciones(limit = 10) {
+  return authRequest(`/artistas/me/top-canciones?limit=${limit}`)
+}
+
 /**
  * DELETE /api/artistas/{id} → 204 sin body. Solo ADMIN.
  * 409 si el artista tiene canciones; 400 "Artista no encontrado" si ya no existe.
