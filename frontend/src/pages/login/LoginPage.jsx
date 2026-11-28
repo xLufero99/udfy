@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../auth/authContext.js'
-import { ROUTES, navigateTo } from '../../auth/navigate.js'
+import { ROUTES } from '../../rutas.js'
 import { useToast } from '../../components/ui'
 import { mensajeErrorAuth } from '../../services/auth.js'
 import './login.css'
@@ -17,6 +18,7 @@ function validar({ email, password }) {
 
 export default function LoginPage() {
   const toast = useToast()
+  const navigate = useNavigate()
   const { autenticado, sesion, iniciaSesion, cierraSesion } = useAuth()
 
   const [credenciales, setCredenciales] = useState({ email: '', password: '' })
@@ -44,7 +46,7 @@ export default function LoginPage() {
             <button
               type="button"
               className="ui-btn ui-btn--primary"
-              onClick={() => navigateTo(ROUTES.home)}
+              onClick={() => navigate(ROUTES.home)}
             >
               Ir al inicio
             </button>
@@ -80,7 +82,7 @@ export default function LoginPage() {
     setEnviando(true)
     try {
       await iniciaSesion({ email: credenciales.email, password: credenciales.password })
-      navigateTo(ROUTES.home)
+      navigate(ROUTES.home, { replace: true })
     } catch (error) {
       setErrorGeneral(mensajeErrorAuth(error))
     } finally {

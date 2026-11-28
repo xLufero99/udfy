@@ -8,7 +8,7 @@ Consume la API REST ya desplegada en Railway. El contrato completo del backend (
 
 ## Stack
 
-React 19 · Vite 8 · Tailwind CSS 4 · Oxlint · JavaScript (sin TypeScript).
+React 19 · Vite 8 · React Router 7 · Tailwind CSS 4 · Oxlint · JavaScript (sin TypeScript).
 
 ## Puesta en marcha
 
@@ -40,12 +40,16 @@ npm run dev            # http://localhost:5173
 ```text
 src/
 ├── api.js                    # Cliente HTTP: API_BASE_URL, apiFetch, authFetch, ApiClientError
-├── main.jsx                  # ToastProvider > AuthInterceptor > ServerGate > App
+├── main.jsx                  # BrowserRouter > ToastProvider > AuthProvider > AuthInterceptor > ServerGate > App
+├── rutas.js                  # Tabla central de rutas (ROUTES)
+├── App.jsx                   # Árbol de rutas: públicas, protegidas por rol, 403 y 404
 ├── auth/
 │   ├── token.js              # JWT en localStorage: getToken, setToken, clearToken, getSession
 │   ├── interceptor.js        # Reglas de error: 401 → login; 400/403/409 → message del backend
-│   └── navigate.js           # Rutas y navegación mínima con History API (el router llega en N3)
+│   ├── authContext.js        # Contexto + hook useAuth
+│   └── AuthContext.jsx       # AuthProvider: sesión, login, logout y expiración de 2 h
 ├── components/
+│   ├── Layout.jsx            # Cabecera con NavLink por rol, sesión y <Outlet/>
 │   ├── ui/                   # Componentes compartidos de UX (A1, A7)
 │   ├── auth/                 # AuthInterceptor: conecta el interceptor con los toasts
 │   └── server/               # ServerGate: despierta el backend antes de mostrar la app (A9)
@@ -84,15 +88,26 @@ await authFetch('/generos', { method: 'POST', body: JSON.stringify({ nombre: 'Ro
 
 En local, `/diagnostico` permite comprobarlo contra la API real: login de prueba, token pegado a mano y botones para ver el `200`, `400`, `403`, `409` y el `401` que redirige al login.
 
-## Rutas actuales
+## Rutas (N3)
 
-El router completo llega en N3; por ahora `App.jsx` enruta a mano con la History API:
+React Router 7 con `BrowserRouter`; Cloudflare sirve `index.html` en enlaces profundos (`wrangler.jsonc`: `single-page-application`). `rutas.js` concentra los paths.
 
-| Ruta | Qué muestra |
-|---|---|
-| `/` | Portada simple |
-| `/diagnostico` | Diagnóstico del cliente HTTP (N1) |
-| `/login` | Placeholder: el formulario de login entra en N2 |
+| Ruta | Qué muestra | Rol |
+|---|---|---|
+| `/` | Portada | público |
+| `/login` | Formulario de inicio de sesión (N2) | público |
+| `/diagnostico` | Diagnóstico del cliente HTTP (N1) | público |
+| `/403` | Pantalla "Sin permiso" | público |
+| `/mi-perfil-artista` | Perfil del artista (A2) | ARTISTA |
+| `/mis-canciones` | Mis canciones y edición (A5) | ARTISTA |
+| `/cancion/nueva` | Crear canción (A4) | ARTISTA |
+| `/mis-top-canciones` | Top del artista (A3) | ARTISTA |
+| `/generos/admin` | Géneros (A6) | ADMIN |
+| `/artistas/admin` | Artistas (A7) | ADMIN |
+| `/cuentas` | Cuentas (A8) | ADMIN |
+| `*` | 404 · Página no encontrada | público |
+
+Las rutas protegidas se agrupan bajo `<ProtectedRoute roles={[...]}/>` (ruta-layout): sin sesión redirige a `/login` (recordando la ruta de origen en `state.desde`) y con otro rol redirige a `/403` con los roles requeridos. La cabecera (`Layout`) muestra enlaces según el rol de la sesión.
 
 ## Componentes compartidos (`components/ui`)
 
@@ -149,22 +164,6 @@ toast.error(err)          // acepta el Error de la API o un string
 
 **Servidor dormido:** `ServerGate` comprueba `GET /api/health` antes de mostrar la app. `useServerStatus().recheck()` vuelve a mostrar la pantalla de "despertando el servidor" (útil si una petición falla por red).
 
-## Páginas listas para enrutar (N3)
-
-Todas son `export default` y no reciben props: el usuario sale del JWT.
-
-| Página | Ruta sugerida | Rol | Issue |
-|---|---|---|---|
-| `pages/admin/AdminGenerosPage.jsx` | `/generos/admin` | ADMIN | A6 |
-| `pages/admin/AdminArtistasPage.jsx` | `/artistas/admin` | ADMIN | A7 |
-| `pages/admin/AdminCuentasPage.jsx` | `/cuentas` | ADMIN | A8 |
-| `pages/artista/ArtistaPerfilPage.jsx` | `/mi-perfil-artista` | ARTISTA | A2 |
-| `pages/artista/ArtistaTopCancionesPage.jsx` | `/mis-top-canciones` | ARTISTA | A3 |
-| `pages/artista/CrearCancionPage.jsx` | `/cancion/nueva` | ARTISTA | A4 |
-| `pages/artista/MisCancionesPage.jsx` | `/mis-canciones` | ARTISTA | A5 |
-
-La edición de canciones vive dentro de `/mis-canciones`: el backend no tiene `GET /api/canciones/{id}`, así que `/cancion/:id/editar` no podría cargar la canción por id.
-
 ## Convenciones
 
 - **Una función por endpoint** en `services/`. Nunca envíes `idUsuario` ni `idArtista` en el body: la propiedad la decide el JWT.
@@ -187,7 +186,6 @@ Checklist aplicado en los componentes y páginas existentes; síguelo en las nue
 
 ## Problemas conocidos y pendientes
 
-- **Sin router todavía (N3):** las páginas no tienen URL hasta que se añada el router.
 - **`services/http.js` es una fachada:** `authRequest` y `leerClaims` delegan en `api.js` y `auth/token.js`; el token vive en un solo sitio (`auth/token.js`).
 - **`index.css`:** el `@import "tailwindcss"` está dentro del bloque `@media (prefers-color-scheme: dark)`, así que las utilidades de Tailwind solo cargan en modo oscuro. Le corresponde al sistema de diseño (D1).
 - **Registro de artista:** `GET /api/generos` exige token, así que un visitante no puede cargar los géneros en el registro (ver la guía).

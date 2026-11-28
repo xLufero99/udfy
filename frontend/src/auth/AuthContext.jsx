@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useToast } from '../components/ui'
 import { iniciarSesion } from '../services/auth.js'
 import { AuthContext } from './authContext.js'
 import { onSessionExpired } from './interceptor.js'
-import { ROUTES, navigateTo } from './navigate.js'
+import { ROUTES } from '../rutas.js'
 import { clearToken, getSession, setToken } from './token.js'
 
 const INTERVALO_SESION_MS = 30000
@@ -11,6 +12,7 @@ const MENSAJE_EXPIRACION = 'Tu sesión expiró. Vuelve a iniciar sesión.'
 
 export function AuthProvider({ children }) {
   const toast = useToast()
+  const navigate = useNavigate()
   const [sesion, setSesion] = useState(() => getSession())
   const sesionRef = useRef(sesion)
 
@@ -21,8 +23,8 @@ export function AuthProvider({ children }) {
   const expirar = useCallback(() => {
     setSesion(null)
     toast.error(MENSAJE_EXPIRACION)
-    navigateTo(ROUTES.login)
-  }, [toast])
+    navigate(ROUTES.login, { replace: true })
+  }, [toast, navigate])
 
   useEffect(() => onSessionExpired(expirar), [expirar])
 

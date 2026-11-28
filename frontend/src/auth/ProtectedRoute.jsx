@@ -1,27 +1,24 @@
-import { useEffect } from 'react'
-import SinPermisoPage from '../pages/SinPermisoPage.jsx'
+import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from './authContext.js'
-import { ROUTES, navigateTo } from './navigate.js'
-import './auth.css'
+import { ROUTES } from '../rutas.js'
 
-export function ProtectedRoute({ roles, children }) {
+export function ProtectedRoute({ roles }) {
   const { autenticado, sesion } = useAuth()
-
-  useEffect(() => {
-    if (!autenticado) navigateTo(ROUTES.login)
-  }, [autenticado])
+  const location = useLocation()
 
   if (!autenticado) {
-    return (
-      <p className="au-aviso" role="status">
-        Redirigiendo al inicio de sesión…
-      </p>
-    )
+    return <Navigate to={ROUTES.login} replace state={{ desde: location.pathname }} />
   }
 
   if (roles && !roles.includes(sesion.rol)) {
-    return <SinPermisoPage rol={sesion.rol} roles={roles} />
+    return (
+      <Navigate
+        to={ROUTES.sinPermiso}
+        replace
+        state={{ rol: sesion.rol, rolesRequeridos: roles, desde: location.pathname }}
+      />
+    )
   }
 
-  return children
+  return <Outlet />
 }

@@ -1,37 +1,20 @@
-import { useEffect, useState } from 'react'
-import { useAuth } from './auth/authContext.js'
-import { currentPath, navigateTo, ROUTES } from './auth/navigate.js'
-import { useToast } from './components/ui'
+import { Link, Route, Routes } from 'react-router-dom'
+import { ProtectedRoute } from './auth/ProtectedRoute.jsx'
+import { Layout } from './components/Layout.jsx'
+import { ROUTES } from './rutas.js'
+import AdminArtistasPage from './pages/admin/AdminArtistasPage.jsx'
+import AdminCuentasPage from './pages/admin/AdminCuentasPage.jsx'
+import AdminGenerosPage from './pages/admin/AdminGenerosPage.jsx'
+import ArtistaPerfilPage from './pages/artista/ArtistaPerfilPage.jsx'
+import ArtistaTopCancionesPage from './pages/artista/ArtistaTopCancionesPage.jsx'
+import CrearCancionPage from './pages/artista/CrearCancionPage.jsx'
+import MisCancionesPage from './pages/artista/MisCancionesPage.jsx'
 import DiagnosticoHttpPage from './pages/diagnostico/DiagnosticoHttpPage.jsx'
 import LoginPage from './pages/login/LoginPage.jsx'
-import './app-shell.css'
+import NotFoundPage from './pages/NotFoundPage.jsx'
+import SinPermisoPage from './pages/SinPermisoPage.jsx'
 
-function useRuta() {
-  const [ruta, setRuta] = useState(currentPath)
-
-  useEffect(() => {
-    const alNavegar = () => setRuta(currentPath())
-    window.addEventListener('popstate', alNavegar)
-    return () => window.removeEventListener('popstate', alNavegar)
-  }, [])
-
-  return ruta
-}
-
-function BotonNav({ destino, etiqueta, activo }) {
-  return (
-    <button
-      type="button"
-      className={`ui-btn shell-nav__btn${activo ? ' shell-nav__btn--activo' : ''}`}
-      aria-current={activo ? 'page' : undefined}
-      onClick={() => navigateTo(destino)}
-    >
-      {etiqueta}
-    </button>
-  )
-}
-
-function Portada({ irA }) {
+function Portada() {
   return (
     <section className="shell-hero">
       <h1>UDfy</h1>
@@ -40,63 +23,41 @@ function Portada({ irA }) {
         desplegada en Railway.
       </p>
       <div className="shell-hero__acciones">
-        <button type="button" className="ui-btn" onClick={() => irA(ROUTES.diagnostico)}>
+        <Link className="ui-btn" to={ROUTES.diagnostico}>
           Ver el cliente HTTP
-        </button>
-        <button type="button" className="ui-btn" onClick={() => irA(ROUTES.login)}>
+        </Link>
+        <Link className="ui-btn" to={ROUTES.login}>
           Iniciar sesión
-        </button>
+        </Link>
       </div>
     </section>
   )
 }
 
-function App() {
-  const ruta = useRuta()
-  const toast = useToast()
-  const { autenticado, sesion, cierraSesion } = useAuth()
-
-  const irA = (destino) => navigateTo(destino)
-
-  function alCerrarSesion() {
-    cierraSesion()
-    toast.success('Sesión cerrada')
-    navigateTo(ROUTES.login)
-  }
-
+export default function App() {
   return (
-    <div className="shell">
-      <header className="shell-nav">
-        <span className="shell-nav__marca">UDfy</span>
-        <nav className="shell-nav__enlaces" aria-label="Navegación principal">
-          <BotonNav destino={ROUTES.home} etiqueta="Inicio" activo={ruta === ROUTES.home} />
-          <BotonNav
-            destino={ROUTES.diagnostico}
-            etiqueta="Cliente HTTP"
-            activo={ruta === ROUTES.diagnostico}
-          />
-        </nav>
-        <div className="shell-sesion">
-          {autenticado ? (
-            <>
-              <span className="shell-chip">{sesion.rol}</span>
-              <button type="button" className="ui-btn" onClick={alCerrarSesion}>
-                Cerrar sesión
-              </button>
-            </>
-          ) : (
-            <BotonNav destino={ROUTES.login} etiqueta="Iniciar sesión" activo={ruta === ROUTES.login} />
-          )}
-        </div>
-      </header>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path={ROUTES.home} element={<Portada />} />
+        <Route path={ROUTES.login} element={<LoginPage />} />
+        <Route path={ROUTES.diagnostico} element={<DiagnosticoHttpPage />} />
+        <Route path={ROUTES.sinPermiso} element={<SinPermisoPage />} />
 
-      <main className="shell-main">
-        {ruta === ROUTES.diagnostico && <DiagnosticoHttpPage />}
-        {ruta === ROUTES.login && <LoginPage />}
-        {ruta !== ROUTES.diagnostico && ruta !== ROUTES.login && <Portada irA={irA} />}
-      </main>
-    </div>
+        <Route element={<ProtectedRoute roles={['ARTISTA']} />}>
+          <Route path={ROUTES.perfilArtista} element={<ArtistaPerfilPage />} />
+          <Route path={ROUTES.topCanciones} element={<ArtistaTopCancionesPage />} />
+          <Route path={ROUTES.nuevaCancion} element={<CrearCancionPage />} />
+          <Route path={ROUTES.misCanciones} element={<MisCancionesPage />} />
+        </Route>
+
+        <Route element={<ProtectedRoute roles={['ADMIN']} />}>
+          <Route path={ROUTES.generosAdmin} element={<AdminGenerosPage />} />
+          <Route path={ROUTES.artistasAdmin} element={<AdminArtistasPage />} />
+          <Route path={ROUTES.cuentas} element={<AdminCuentasPage />} />
+        </Route>
+
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   )
 }
-
-export default App
