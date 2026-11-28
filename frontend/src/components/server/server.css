@@ -1,0 +1,123 @@
+/* Pantallas de "despertando el servidor" y "servidor no disponible" (A9). */
+
+.srv-screen {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.srv-card {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 32px 24px;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  box-sizing: border-box;
+}
+
+@media (max-width: 480px) {
+  .srv-card {
+    padding: 24px 16px;
+  }
+}
+
+.srv-title {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: normal;
+  line-height: 1.2;
+  color: var(--text-h);
+}
+
+.srv-text {
+  margin: 0;
+  font-size: 16px;
+  max-width: 36ch;
+}
+
+.srv-icon {
+  font-size: 40px;
+  line-height: 1;
+}
+
+.srv-elapsed {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 14px;
+}
+
+/* Barra de progreso del tiempo de espera */
+.srv-progress {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.srv-progress__bar {
+  height: 100%;
+  background: var(--accent);
+  border-radius: inherit;
+  transition: width 1s linear;
+}
+
+/* Ecualizador animado */
+.srv-equalizer {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 36px;
+}
+
+.srv-equalizer span {
+  width: 6px;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 3px;
+  transform-origin: bottom;
+  animation: srv-eq 1s ease-in-out infinite;
+}
+
+.srv-equalizer span:nth-child(2) {
+  animation-delay: -0.3s;
+}
+
+.srv-equalizer span:nth-child(3) {
+  animation-delay: -0.6s;
+}
+
+.srv-equalizer span:nth-child(4) {
+  animation-delay: -0.15s;
+}
+
+@keyframes srv-eq {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .srv-equalizer span {
+    animation: none;
+    transform: scaleY(0.6);
+  }
+
+  .srv-progress__bar {
+    transition: none;
+  }
+}
