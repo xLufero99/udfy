@@ -27,6 +27,53 @@
   font-size: 22px;
 }
 
+/* Formulario de canción */
+.art-duracion {
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.art-duracion legend {
+  padding: 0;
+  margin-bottom: 4px;
+}
+
+.art-duracion__inputs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.art-duracion__inputs .adm-input {
+  width: 72px;
+}
+
+.art-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px solid var(--accent-border);
+  border-radius: 10px;
+  background: var(--accent-bg);
+}
+
+.art-preview p {
+  margin: 0;
+}
+
+.art-preview__img {
+  width: 120px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
 /* Ranking */
 .art-top {
   list-style: none;
