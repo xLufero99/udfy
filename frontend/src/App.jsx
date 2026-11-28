@@ -1,137 +1,96 @@
-import { useState } from 'react'
-import { apiFetch } from './api.js'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useEffect, useState } from 'react'
+import { currentPath, navigateTo, ROUTES } from './auth/navigate.js'
+import DiagnosticoHttpPage from './pages/diagnostico/DiagnosticoHttpPage.jsx'
+import './app-shell.css'
+
+function useRuta() {
+  const [ruta, setRuta] = useState(currentPath)
+
+  useEffect(() => {
+    const alNavegar = () => setRuta(currentPath())
+    window.addEventListener('popstate', alNavegar)
+    return () => window.removeEventListener('popstate', alNavegar)
+  }, [])
+
+  return ruta
+}
+
+function BotonNav({ destino, etiqueta, activo }) {
+  return (
+    <button
+      type="button"
+      className={`ui-btn shell-nav__btn${activo ? ' shell-nav__btn--activo' : ''}`}
+      aria-current={activo ? 'page' : undefined}
+      onClick={() => navigateTo(destino)}
+    >
+      {etiqueta}
+    </button>
+  )
+}
+
+function Portada({ irA }) {
+  return (
+    <section className="shell-hero">
+      <h1>UDfy</h1>
+      <p>
+        Plataforma de streaming musical de la Universidad Distrital. El frontend consume la API REST
+        desplegada en Railway.
+      </p>
+      <div className="shell-hero__acciones">
+        <button type="button" className="ui-btn" onClick={() => irA(ROUTES.diagnostico)}>
+          Ver el cliente HTTP
+        </button>
+        <button type="button" className="ui-btn" onClick={() => irA(ROUTES.login)}>
+          Ir al login
+        </button>
+      </div>
+    </section>
+  )
+}
+
+function LoginPendiente({ irA }) {
+  return (
+    <section className="shell-hero">
+      <h1>Iniciar sesión</h1>
+      <p>
+        El formulario de login entra en el issue N2. Cuando el backend responde 401, el interceptor
+        borra el token y trae al usuario a esta pantalla.
+      </p>
+      <div className="shell-hero__acciones">
+        <button type="button" className="ui-btn" onClick={() => irA(ROUTES.diagnostico)}>
+          Ir al diagnóstico del cliente HTTP
+        </button>
+      </div>
+    </section>
+  )
+}
 
 function App() {
-  const [count, setCount] = useState(0)
-  const [apiResult, setApiResult] = useState('')
+  const ruta = useRuta()
 
-  async function probarApi() {
-    setApiResult('Consultando...')
-    try {
-      const data = await apiFetch('/health')
-      setApiResult(`API detectada: ${data.status}`)
-    } catch {
-      setApiResult('No se pudo conectar con la API')
-    }
-  }
+  const irA = (destino) => navigateTo(destino)
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter shadow-lg"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-        <button type="button" className="counter shadow-lg" onClick={probarApi}>
-          Prueba API
-        </button>
-        {apiResult && <p>{apiResult}</p>}
-      </section>
+    <div className="shell">
+      <header className="shell-nav">
+        <span className="shell-nav__marca">UDfy</span>
+        <nav className="shell-nav__enlaces" aria-label="Navegación principal">
+          <BotonNav destino={ROUTES.home} etiqueta="Inicio" activo={ruta === ROUTES.home} />
+          <BotonNav
+            destino={ROUTES.diagnostico}
+            etiqueta="Cliente HTTP"
+            activo={ruta === ROUTES.diagnostico}
+          />
+          <BotonNav destino={ROUTES.login} etiqueta="Login" activo={ruta === ROUTES.login} />
+        </nav>
+      </header>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      <main className="shell-main">
+        {ruta === ROUTES.diagnostico && <DiagnosticoHttpPage />}
+        {ruta === ROUTES.login && <LoginPendiente irA={irA} />}
+        {ruta !== ROUTES.diagnostico && ruta !== ROUTES.login && <Portada irA={irA} />}
+      </main>
+    </div>
   )
 }
 

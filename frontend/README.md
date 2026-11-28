@@ -39,21 +39,60 @@ npm run dev            # http://localhost:5173
 
 ```text
 src/
-├── api.js                    # API_BASE_URL + apiFetch (base de todas las peticiones)
-├── main.jsx                  # ToastProvider > ServerGate > App
+├── api.js                    # Cliente HTTP: API_BASE_URL, apiFetch, authFetch, ApiClientError
+├── main.jsx                  # ToastProvider > AuthInterceptor > ServerGate > App
+├── auth/
+│   ├── token.js              # JWT en localStorage: getToken, setToken, clearToken, getSession
+│   ├── interceptor.js        # Reglas de error: 401 → login; 400/403/409 → message del backend
+│   └── navigate.js           # Rutas y navegación mínima con History API (el router llega en N3)
 ├── components/
 │   ├── ui/                   # Componentes compartidos de UX (A1, A7)
+│   ├── auth/                 # AuthInterceptor: conecta el interceptor con los toasts
 │   └── server/               # ServerGate: despierta el backend antes de mostrar la app (A9)
 ├── services/                 # Una función por endpoint
-│   ├── http.js               # authRequest (Bearer) y leerClaims (JWT) — temporales hasta N1/N2
+│   ├── http.js               # authRequest (Bearer) y leerClaims (JWT)
 │   ├── generos.js · artistas.js · canciones.js · cuentas.js
 ├── pages/
 │   ├── admin/                # Géneros, artistas y cuentas (A6, A7, A8) + admin.css compartido
-│   └── artista/              # Perfil, top, crear y mis canciones (A2–A5) + CancionForm
+│   ├── artista/              # Perfil, top, crear y mis canciones (A2–A5) + CancionForm
+│   └── diagnostico/          # Prueba del cliente HTTP contra la API real (N1)
 └── utils/
     ├── format.js             # Duración m:ss, fechas, números, miniatura de YouTube
     └── youtube.js            # extraerYoutubeId (misma regla que el backend) y linkDesdeId
 ```
+
+## Cliente HTTP e interceptor (N1)
+
+Todo pasa por `src/api.js`:
+
+```js
+import { apiFetch, authFetch } from '../api.js'
+
+await apiFetch('/health')                       // petición sin token
+await authFetch('/generos')                     // añade Authorization: Bearer <token>
+await authFetch('/generos', { method: 'POST', body: JSON.stringify({ nombre: 'Rock' }) })
+```
+
+- `authFetch` adjunta el token de `localStorage['udfy_token']` (lo guarda `auth/token.js`).
+- Un error del backend lanza `ApiClientError` con `status` y `body` (el `{ timestamp, status, error, message, path }` del backend).
+- El interceptor (`auth/interceptor.js`) se dispara en **todas** las peticiones a `/api/**`:
+  - `401` → borra el token, avisa a la sesión y lleva a `/login`.
+  - `400`, `403` y `409` → muestran en pantalla el `message` del backend.
+  - `404` y `500` → mensaje genérico; los errores de red avisan a `ServerGate`.
+- `components/auth/AuthInterceptor.jsx` conecta el interceptor con los toasts y la navegación; ya está montado en `main.jsx`.
+- `skipInterceptor: true` desactiva las reglas (se usa en el login de prueba y en las pruebas del diagnóstico).
+
+En local, `/diagnostico` permite comprobarlo contra la API real: login de prueba, token pegado a mano y botones para ver el `200`, `400`, `403`, `409` y el `401` que redirige al login.
+
+## Rutas actuales
+
+El router completo llega en N3; por ahora `App.jsx` enruta a mano con la History API:
+
+| Ruta | Qué muestra |
+|---|---|
+| `/` | Portada simple |
+| `/diagnostico` | Diagnóstico del cliente HTTP (N1) |
+| `/login` | Placeholder: el formulario de login entra en N2 |
 
 ## Componentes compartidos (`components/ui`)
 
@@ -149,7 +188,7 @@ Checklist aplicado en los componentes y páginas existentes; síguelo en las nue
 ## Problemas conocidos y pendientes
 
 - **Sin router todavía (N3):** las páginas no tienen URL hasta que se añada el router.
-- **`services/http.js` es temporal:** `authRequest` y `leerClaims` leen el token de `localStorage['udfy_token']`. Cuando existan `authFetch` (N1) y la sesión (N2), se cambian ahí en un solo sitio.
+- **`services/http.js` es una fachada:** `authRequest` y `leerClaims` delegan en `api.js` y `auth/token.js`; el token vive en un solo sitio (`auth/token.js`).
 - **`index.css`:** el `@import "tailwindcss"` está dentro del bloque `@media (prefers-color-scheme: dark)`, así que las utilidades de Tailwind solo cargan en modo oscuro. Le corresponde al sistema de diseño (D1).
 - **Registro de artista:** `GET /api/generos` exige token, así que un visitante no puede cargar los géneros en el registro (ver la guía).
 - **Pruebas E2E (A10):** pendientes hasta que estén mergeados el router, el login y el resto de pantallas.
