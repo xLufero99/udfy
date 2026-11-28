@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { apiFetch } from './api.js'
 import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
@@ -6,6 +7,17 @@ import './App.css'
 
 function App() {
   const [count, setCount] = useState(0)
+  const [apiResult, setApiResult] = useState('')
+
+  async function probarApi() {
+    setApiResult('Consultando...')
+    try {
+      const data = await apiFetch('/health')
+      setApiResult(`API detectada: ${data.status}`)
+    } catch {
+      setApiResult('No se pudo conectar con la API')
+    }
+  }
 
   return (
     <>
@@ -28,6 +40,10 @@ function App() {
         >
           Count is {count}
         </button>
+        <button type="button" className="counter shadow-lg" onClick={probarApi}>
+          Prueba API
+        </button>
+        {apiResult && <p>{apiResult}</p>}
       </section>
 
       <div className="ticks"></div>
