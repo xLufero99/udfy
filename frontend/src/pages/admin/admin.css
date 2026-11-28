@@ -166,6 +166,22 @@
   justify-content: flex-end;
 }
 
+.adm-row__meta {
+  font-size: 14px;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+.ui-btn--danger-outline {
+  color: #e5484d;
+  border-color: rgba(229, 72, 77, 0.5);
+}
+
+.ui-btn--danger-outline:hover:not(:disabled) {
+  background: rgba(229, 72, 77, 0.1);
+  border-color: #e5484d;
+}
+
 .adm-row--editing {
   background: var(--accent-bg);
 }
