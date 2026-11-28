@@ -3,6 +3,7 @@
 export { Skeleton, SkeletonText, SkeletonCards, SkeletonList } from './Skeleton.jsx'
 export { EmptyState, ErrorState, AsyncContent } from './States.jsx'
 export { Pagination } from './Pagination.jsx'
+export { ConfirmDialog } from './ConfirmDialog.jsx'
 export { ToastProvider } from './ToastProvider.jsx'
 export { useToast } from './toastContext.js'
 export { getErrorMessage } from './errorMessages.js'
