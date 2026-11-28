@@ -182,6 +182,68 @@
   border-color: #e5484d;
 }
 
+.adm-hint {
+  margin: 0;
+  font-size: 14px;
+}
+
+.adm-muted {
+  font-size: 14px;
+  color: var(--text);
+  opacity: 0.8;
+}
+
+.adm-tag {
+  font-size: 14px;
+  color: var(--accent);
+}
+
+.adm-field--narrow {
+  flex: 0 1 160px !important;
+}
+
+@media (max-width: 480px) {
+  .adm-field--narrow {
+    flex: 1 1 100% !important;
+  }
+}
+
+.adm-input-group {
+  display: flex;
+  gap: 6px;
+}
+
+.adm-input-group .adm-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.adm-form .adm-input-group__btn {
+  flex: 0 0 auto;
+  margin-top: 0;
+}
+
+.adm-badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  border: 1px solid var(--border);
+  color: var(--text-h);
+}
+
+.adm-badge--admin {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+}
+
+.adm-badge--analista {
+  background: rgba(48, 164, 108, 0.12);
+  border-color: rgba(48, 164, 108, 0.5);
+}
+
 .adm-row--editing {
   background: var(--accent-bg);
 }
