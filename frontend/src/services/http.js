@@ -1,37 +1,14 @@
-import { apiFetch } from '../api.js'
+import { authFetch } from '../api.js'
+import { decodeJwt, getToken } from '../auth/token.js'
 
-// Misma clave que propone la guía (sección 2) para guardar el JWT.
-// TODO(N1/N2): cuando exista authFetch en api.js, reemplazar este helper por ese.
-const TOKEN_KEY = 'udfy_token'
+export { clearToken, decodeJwt, getSession, getToken, setToken } from '../auth/token.js'
 
-/**
- * Lee los claims del JWT guardado (solo para la UI; el backend decide los permisos).
- * Devuelve null si no hay token o no se puede leer.
- * TODO(N2): reemplazar por getSession() cuando exista el manejo de sesión.
- */
-export function leerClaims() {
-  const token = localStorage.getItem(TOKEN_KEY)
-  if (!token) return null
-  try {
-    const payload = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')
-    return JSON.parse(atob(payload))
-  } catch {
-    return null
-  }
+export function authRequest(path, options = {}) {
+  return authFetch(path, options)
 }
 
-/**
- * Petición autenticada: añade `Authorization: Bearer <token>` y `Content-Type: application/json`.
- * Lanza el mismo Error que apiFetch (con `message` del backend).
- */
-export function authRequest(path, options = {}) {
-  const token = localStorage.getItem(TOKEN_KEY)
-  return apiFetch(path, {
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...(options.headers || {}),
-    },
-  })
+export function leerClaims() {
+  const token = getToken()
+  if (!token) return null
+  return decodeJwt(token)
 }
