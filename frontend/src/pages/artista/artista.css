@@ -1,0 +1,106 @@
+/* Estilos del panel del artista (A3, A4, A5). Prefijo "art-". Se apoya en admin.css. */
+
+.art-limit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.art-limit .adm-input {
+  width: auto;
+}
+
+/* Miniatura de YouTube 16:9 */
+.art-thumb {
+  width: 96px;
+  height: 54px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+.art-thumb--vacia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+/* Ranking */
+.art-top {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.art-top__item {
+  display: grid;
+  grid-template-columns: 32px auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.art-top__pos {
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+  text-align: center;
+}
+
+.art-top__info {
+  min-width: 0;
+}
+
+.art-top__titulo {
+  color: var(--text-h);
+  overflow-wrap: anywhere;
+}
+
+.art-top__plays {
+  text-align: right;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.art-top__plays strong {
+  font-size: 18px;
+  color: var(--text-h);
+}
+
+.art-bar {
+  margin-top: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.art-bar__fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: inherit;
+}
+
+@media (max-width: 560px) {
+  .art-top__item {
+    grid-template-columns: 28px auto 1fr;
+  }
+
+  .art-top__plays {
+    grid-column: 3;
+    text-align: left;
+  }
+
+  .art-thumb {
+    width: 72px;
+    height: 40px;
+  }
+}
