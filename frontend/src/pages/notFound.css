@@ -1,10 +1,6 @@
-.au-aviso {
-  margin: 0;
-  padding: 48px 16px;
-  text-align: center;
-}
+/* Contenedor centrado para las páginas 403 y 404. Prefijo "pg-". */
 
-.au-centro {
+.pg-centro {
   width: 100%;
   max-width: 560px;
   margin: 0 auto;

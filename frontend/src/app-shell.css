@@ -17,11 +17,12 @@
   border-bottom: 1px solid var(--border);
 }
 
-.shell-nav__marca {
+.shell-marca {
   font-size: 20px;
   font-weight: 700;
   letter-spacing: 1px;
   color: var(--text-h);
+  text-decoration: none;
 }
 
 .shell-nav__enlaces {

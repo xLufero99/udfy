@@ -1,20 +1,27 @@
-import { navigateTo, ROUTES } from '../auth/navigate.js'
-import '../auth/auth.css'
+import { Link, useLocation } from 'react-router-dom'
+import { useAuth } from '../auth/authContext.js'
+import './notFound.css'
 
-export default function SinPermisoPage({ rol, roles }) {
-  const requeridos = (roles ?? []).join(' o ')
+export default function SinPermisoPage() {
+  const { rol } = useAuth()
+  const estado = useLocation()?.state
+
+  const rolActual = estado?.rol ?? rol
+  const requeridos = estado?.rolesRequeridos?.join(' o ')
 
   return (
-    <main className="au-centro">
+    <main className="pg-centro">
       <div className="ui-state ui-state--error" role="alert">
-        <p className="ui-state__title">Sin permiso</p>
+        <p className="ui-state__title">403 · Sin permiso</p>
         <p className="ui-state__message">
-          Esta sección requiere el rol {requeridos}. Tu sesión tiene el rol {rol ?? 'desconocido'}.
+          {requeridos
+            ? `Esta sección requiere el rol ${requeridos}. Tu sesión tiene el rol ${rolActual ?? 'desconocido'}.`
+            : 'No tienes permiso para acceder a esta sección.'}
         </p>
         <div className="ui-state__actions">
-          <button type="button" className="ui-btn" onClick={() => navigateTo(ROUTES.home)}>
+          <Link className="ui-btn" to="/">
             Ir al inicio
-          </button>
+          </Link>
         </div>
       </div>
     </main>
