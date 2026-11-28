@@ -1,4 +1,5 @@
 /home/lufero/Documentos/proyectos/udfy/backend/src/test/java/co/edu/udistrital/udfy/UdfyApplicationTests.java
+/home/lufero/Documentos/proyectos/udfy/backend/src/test/java/co/edu/udistrital/udfy/config/CorsConfigTest.java
 /home/lufero/Documentos/proyectos/udfy/backend/src/test/java/co/edu/udistrital/udfy/controller/ArtistaControllerUnitTest.java
 /home/lufero/Documentos/proyectos/udfy/backend/src/test/java/co/edu/udistrital/udfy/controller/CuentaControllerUnitTest.java
 /home/lufero/Documentos/proyectos/udfy/backend/src/test/java/co/edu/udistrital/udfy/controller/RecomendacionControllerUnitTest.java
