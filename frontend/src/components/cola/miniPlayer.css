@@ -1,0 +1,232 @@
+/* Mini-player fijo y cola de reproducción (N6). Prefijo "mp-". */
+
+:root {
+  --mp-altura: 108px;
+}
+
+/* Sube los toasts para que no tapen la barra fija */
+body.mp-activo .ui-toast-region {
+  bottom: calc(var(--mp-altura) + 16px);
+}
+
+/* Espacio para que la barra no tape el contenido de las páginas */
+.mp-respaldo {
+  height: calc(var(--mp-altura) + 12px);
+}
+
+.mp-fijo {
+  position: fixed;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 60;
+  margin: 0 auto;
+  max-width: 960px;
+}
+
+.mp-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--text-h);
+  box-shadow: var(--shadow);
+}
+
+.mp-video {
+  flex: 0 1 260px;
+  min-width: 150px;
+}
+
+.mp-video .rep-bloque {
+  gap: 8px;
+}
+
+.mp-video .rep-controles {
+  gap: 8px;
+}
+
+.mp-video .ui-btn {
+  min-height: 34px;
+  padding: 4px 10px;
+  font-size: 14px;
+}
+
+.mp-sin-video {
+  margin: 0;
+  padding: 16px 12px;
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.mp-info {
+  flex: 1 1 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mp-titulo {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.mp-meta {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.mp-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mp-acciones .ui-btn {
+  min-height: 36px;
+  padding: 6px 10px;
+  font-size: 14px;
+}
+
+/* ---------- Panel de la cola ---------- */
+
+.mp-cola {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  right: 0;
+  width: min(380px, 100%);
+  max-height: min(360px, 60svh);
+  overflow: auto;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mp-cola__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mp-cola__cabecera h2 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text-h);
+}
+
+.mp-cola__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mp-fila {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.mp-fila--actual {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+}
+
+.mp-fila__boton {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 4px;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.mp-fila__boton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.mp-fila__posicion {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--text);
+}
+
+.mp-fila__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mp-fila__titulo {
+  color: var(--text-h);
+  overflow-wrap: anywhere;
+}
+
+.mp-fila__meta {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.mp-fila__quitar {
+  min-height: 32px;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 640px) {
+  :root {
+    --mp-altura: 148px;
+  }
+
+  .mp-fijo {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+  }
+
+  .mp-video {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .mp-cola {
+    width: 100%;
+  }
+}
+
+@media (max-width: 400px) {
+  :root {
+    --mp-altura: 176px;
+  }
+}

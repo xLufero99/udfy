@@ -50,6 +50,7 @@ src/
 │   └── AuthContext.jsx       # AuthProvider: sesión, login, logout y expiración de 2 h
 ├── components/
 │   ├── Layout.jsx            # Cabecera con NavLink por rol, sesión y <Outlet/>
+│   ├── cola/                 # Cola de reproducción y mini-player fijo (N6)
 │   ├── reproductor/          # ReproductorYouTube: iframe oficial + play/pausa/progreso/fin (N4)
 │   ├── ui/                   # Componentes compartidos de UX (A1, A7)
 │   ├── auth/                 # AuthInterceptor: conecta el interceptor con los toasts
@@ -107,6 +108,24 @@ Incluye botón reproducir/pausar, barra de progreso con búsqueda (`seekTo`), ti
 
 **Registro de reproducciones (N5):** la página `/reproductor` llama a `POST /api/reproducciones` (solo OYENTE) mediante `services/reproducciones.js` al **terminar la canción** (`onFin`, `completada: true`) o al **cambiar de pista / salir** (`onInterrumpida`, `completada: false`), enviando los segundos escuchados convertidos a minutos con `aMinutos` (2 decimales). El `id_usuario` sale del JWT y nunca se envía. Si la canción ya terminó, el cambio de pista no duplica el registro.
 
+## Cola y mini-player (N6)
+
+`ColaProvider` (encima de las rutas) guarda la cola y la pista actual; el
+`MiniPlayer` se monta en el `Layout` **fuera de `<Outlet/>`**, así la
+navegación no lo desmonta y el iframe de YouTube sigue sonando entre
+pantallas.
+
+- La página `/reproductor` ofrece "Reproducir" (salta a esa pista ahora,
+  insertándola después de la actual) y "Encolar" (la añade al final).
+- La barra fija incluye el reproductor compacto, Anterior/Siguiente,
+  panel de la cola (quitar pista, limpiar) y "Quitar" para detener.
+- El registro de N5 sigue ocurriendo al terminar la pista (`completada:
+  true`) o al saltar a otra (`completada: false`) mediante el hook
+  `hooks/useRegistroReproducciones` (solo OYENTE); terminar una pista
+  avanza automáticamente a la siguiente de la cola.
+- Con la cola vacía el mini-player desaparece; los toasts se elevan para
+  no tapar la barra.
+
 ## Rutas (N3)
 
 React Router 7 con `BrowserRouter`; Cloudflare sirve `index.html` en enlaces profundos (`wrangler.jsonc`: `single-page-application`). `rutas.js` concentra los paths.
@@ -118,6 +137,7 @@ React Router 7 con `BrowserRouter`; Cloudflare sirve `index.html` en enlaces pro
 | `/diagnostico` | Diagnóstico del cliente HTTP (N1) | público |
 | `/403` | Pantalla "Sin permiso" | público |
 | `/reproductor` | Reproductor con registro de reproducciones (N4, N5) | autenticado |
+| *(todas)* | Mini-player fijo con cola de reproducción (N6) | con canción en cola |
 | `/mi-perfil-artista` | Perfil del artista (A2) | ARTISTA |
 | `/mis-canciones` | Mis canciones y edición (A5) | ARTISTA |
 | `/cancion/nueva` | Crear canción (A4) | ARTISTA |
