@@ -1,0 +1,181 @@
+/* Inicio del oyente (N7). Prefijo "oyi-". Ocupa el alto del viewport. */
+
+.oyi-page {
+  flex: 1;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  text-align: left;
+}
+
+.oyi-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
+.oyi-cabecera h1 {
+  margin: 0;
+  font-size: 40px;
+  letter-spacing: -1px;
+  color: var(--text-h);
+}
+
+.oyi-cabecera p {
+  margin: 6px 0 0;
+  max-width: 60ch;
+}
+
+.oyi-cabecera__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- Rejilla de recomendaciones ---------- */
+
+.oyi-rejilla {
+  flex: 1;
+  align-content: start;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.oyi-tarjeta {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.oyi-tarjeta:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow);
+}
+
+.oyi-miniatura {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.oyi-miniatura--vacia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.oyi-cuerpo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px 10px;
+}
+
+.oyi-titulo {
+  font-weight: 600;
+  color: var(--text-h);
+  overflow-wrap: anywhere;
+}
+
+.oyi-meta {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.oyi-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.oyi-chip {
+  display: inline-block;
+  padding: 1px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  color: var(--text-h);
+}
+
+.oyi-chip--genero {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+}
+
+.oyi-acciones {
+  display: flex;
+  gap: 8px;
+  padding: 0 14px 14px;
+}
+
+.oyi-acciones .ui-btn {
+  flex: 1;
+  min-height: 36px;
+  padding: 6px 10px;
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oyi-tarjeta {
+    transition: none;
+  }
+
+  .oyi-tarjeta:hover {
+    transform: none;
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .oyi-page {
+    padding: 24px 16px 40px;
+  }
+
+  .oyi-cabecera h1 {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .oyi-page {
+    padding: 20px 12px 32px;
+    gap: 16px;
+  }
+
+  .oyi-cabecera h1 {
+    font-size: 28px;
+  }
+
+  .oyi-cabecera__acciones .ui-btn {
+    flex: 1 1 100%;
+  }
+
+  .oyi-rejilla {
+    grid-template-columns: 1fr;
+  }
+}
