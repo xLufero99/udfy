@@ -1,0 +1,224 @@
+/* D2 · Layout general: navbar, menú lateral y footer. Prefijo "ly-". */
+
+.ly {
+  --ly-navbar: 64px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  text-align: left;
+}
+
+/* ---------- Navbar ---------- */
+
+.ly-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: var(--ly-navbar);
+  padding: 0 var(--space-4);
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.ly-menu-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.ly-marca {
+  font-family: var(--heading);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-h);
+  text-decoration: none;
+}
+
+.ly-sesion {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.ly-rol {
+  padding: 2px 10px;
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--text-h);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* El enlace "Iniciar sesión" se ve como un botón. */
+.ly-navbar a.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+/* ---------- Cuerpo y menú lateral (móvil y tablet) ---------- */
+
+.ly-cuerpo {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+}
+
+.ly-sidebar {
+  position: fixed;
+  top: var(--ly-navbar);
+  bottom: 0;
+  left: 0;
+  z-index: 70; /* por encima del mini-player */
+  width: min(280px, 80vw);
+  padding: var(--space-4) var(--space-3);
+  box-sizing: border-box;
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+  background: var(--bg);
+  transform: translateX(-100%);
+  visibility: hidden; /* cerrado: sus enlaces no reciben foco */
+  transition: transform 0.2s ease, visibility 0.2s;
+}
+
+.ly-sidebar--abierto {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.ly-fondo {
+  position: fixed;
+  inset: var(--ly-navbar) 0 0 0;
+  z-index: 65;
+  border: 0;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+.ly-grupo {
+  margin-bottom: var(--space-5);
+}
+
+.ly-grupo ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.ly-grupo__titulo {
+  margin: 0 0 var(--space-2);
+  padding: 0 var(--space-3);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.ly-enlace {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-m);
+  color: var(--text-h);
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.ly-enlace:hover {
+  background: var(--accent-bg);
+}
+
+.ly-enlace--activo {
+  background: var(--accent-bg);
+  box-shadow: inset 3px 0 0 var(--accent);
+  font-weight: 600;
+}
+
+.ly-vacio {
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-m);
+  font-size: 14px;
+}
+
+/* ---------- Contenido y footer ---------- */
+
+.ly-contenido {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ly-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.ly-aviso {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4);
+  box-sizing: border-box;
+}
+
+.ly-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .ly-rol {
+    display: none;
+  }
+
+  .ly-footer {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+/* ---------- Escritorio: menú siempre visible ---------- */
+
+@media (min-width: 1024px) {
+  .ly-navbar .ly-menu-btn,
+  .ly-fondo {
+    display: none;
+  }
+
+  .ly-sidebar {
+    position: sticky;
+    flex: 0 0 240px;
+    width: 240px;
+    height: calc(100svh - var(--ly-navbar));
+    transform: none;
+    visibility: visible;
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ly-sidebar {
+    transition: none;
+  }
+}
