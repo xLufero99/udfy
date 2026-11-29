@@ -1,0 +1,166 @@
+/* Historial de reproducciones del oyente (N8). Prefijo "his-". Ocupa el alto del viewport. */
+
+.his-page {
+  flex: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  text-align: left;
+}
+
+.his-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.his-cabecera h1 {
+  margin: 0;
+  font-size: 40px;
+  letter-spacing: -1px;
+  color: var(--text-h);
+}
+
+.his-cabecera p {
+  margin: 6px 0 0;
+  max-width: 60ch;
+}
+
+.his-total {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.his-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.his-panel > * {
+  width: 100%;
+}
+
+/* ---------- Lista ---------- */
+
+.his-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.his-fila {
+  display: grid;
+  grid-template-columns: minmax(150px, 190px) 1fr auto;
+  gap: 8px 18px;
+  align-items: center;
+  padding: 12px 8px;
+  border-top: 1px solid var(--border);
+}
+
+.his-fila:first-child {
+  border-top: none;
+}
+
+.his-cuando time {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--text);
+}
+
+.his-pista {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.his-titulo {
+  color: var(--text-h);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.his-meta {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.his-datos {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.his-minutos {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--text-h);
+}
+
+.his-badge {
+  display: inline-block;
+  padding: 1px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  color: var(--text-h);
+}
+
+.his-badge--ok {
+  background: rgba(48, 164, 108, 0.12);
+  border-color: rgba(48, 164, 108, 0.5);
+}
+
+.his-badge--parcial {
+  background: rgba(245, 165, 36, 0.12);
+  border-color: rgba(245, 165, 36, 0.5);
+}
+
+.his-resumen {
+  margin: 4px 8px 0;
+  font-size: 13px;
+  color: var(--text);
+  text-align: right;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 640px) {
+  .his-page {
+    padding: 24px 12px 40px;
+    gap: 16px;
+  }
+
+  .his-cabecera h1 {
+    font-size: 30px;
+  }
+
+  .his-fila {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .his-datos {
+    justify-content: flex-start;
+  }
+
+  .his-resumen {
+    text-align: left;
+  }
+}

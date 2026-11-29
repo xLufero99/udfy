@@ -11,6 +11,15 @@ export function registrarReproduccion({ idCancion, minutosReproducidos, completa
   })
 }
 
+/**
+ * GET /api/reproducciones/me?page=&size= → Page<HistorialReproduccionResponse>.
+ * Solo OYENTE. Orden descendente por fecha. Sin youtubeId: el historial
+ * no permite reproducir de nuevo (no existe GET /api/canciones/{id}).
+ */
+export function miHistorial(page = 0, size = 20) {
+  return authRequest(`/reproducciones/me?page=${page}&size=${size}`)
+}
+
 /** Segundos → minutos con 2 decimales (NUMERIC(6,2) del backend). */
 export function aMinutos(segundos) {
   return Math.round(((Number(segundos) || 0) / 60) * 100) / 100

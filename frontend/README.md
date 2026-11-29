@@ -58,6 +58,7 @@ src/
 ├── services/                 # Una función por endpoint
 │   ├── http.js               # authRequest (Bearer) y leerClaims (JWT)
 │   ├── generos.js · artistas.js · canciones.js · cuentas.js · reproducciones.js · recomendaciones.js
+│   │   └── (reproducciones.js: registrar + miHistorial)
 ├── pages/
 │   ├── admin/                # Géneros, artistas y cuentas (A6, A7, A8) + admin.css compartido
 │   ├── artista/              # Perfil, top, crear y mis canciones (A2–A5) + CancionForm
@@ -120,6 +121,16 @@ de reproducir se deshabilita. Otros roles y visitantes siguen viendo la
 portada. La app ya ocupa el ancho completo del navegador (`#root` sin el
 límite de 1126px de la plantilla).
 
+## Historial del oyente (N8)
+
+`/historial` (solo OYENTE) lista `GET /api/reproducciones/me` paginado
+(`services/reproducciones.js: miHistorial`), descendente por fecha: cada
+fila muestra fecha y hora (`formatearFechaHora`), título, artista, género,
+minutos reproducidos y una insignia "Completada"/"Incompleta". Con carga
+(skeleton), error con reintentar y estado vacío. Las filas no son
+reproducibles: el historial no trae `youtubeId` y el backend no expone
+`GET /api/canciones/{id}`.
+
 ## Cola y mini-player (N6)
 
 `ColaProvider` (encima de las rutas) guarda la cola y la pista actual; el
@@ -149,6 +160,7 @@ React Router 7 con `BrowserRouter`; Cloudflare sirve `index.html` en enlaces pro
 | `/diagnostico` | Diagnóstico del cliente HTTP (N1) | público |
 | `/403` | Pantalla "Sin permiso" | público |
 | `/reproductor` | Reproductor con registro de reproducciones (N4, N5) | autenticado |
+| `/historial` | Historial de reproducciones del oyente (N8) | OYENTE |
 | *(todas)* | Mini-player fijo con cola de reproducción (N6) | con canción en cola |
 | `/mi-perfil-artista` | Perfil del artista (A2) | ARTISTA |
 | `/mis-canciones` | Mis canciones y edición (A5) | ARTISTA |

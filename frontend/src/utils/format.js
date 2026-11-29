@@ -15,6 +15,15 @@ export function formatearFechaCorta(fechaIso) {
   return new Date(anio, mes - 1, dia).toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' })
 }
 
+/** "2026-11-29T05:35:15Z" → "29 nov 2026, 5:35 a. m." (fecha y hora local) */
+export function formatearFechaHora(fechaIso) {
+  if (!fechaIso) return ''
+  const fecha = new Date(fechaIso)
+  return Number.isNaN(fecha.getTime())
+    ? fechaIso
+    : fecha.toLocaleString('es-CO', { dateStyle: 'medium', timeStyle: 'short' })
+}
+
 /** 1234 → "1.234" */
 export function formatearNumero(n) {
   return Number(n ?? 0).toLocaleString('es-CO')
