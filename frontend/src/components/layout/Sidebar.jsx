@@ -36,7 +36,7 @@ export function Sidebar({ sesion, abierto, onNavegar }) {
             {propios.length > 0 ? (
               <Grupo titulo="Tu cuenta" enlaces={propios} onNavegar={onNavegar} />
             ) : (
-              <p className="ly-vacio" role="status">
+              <p className="ly-vacio">
                 Aún no hay secciones para tu rol.
               </p>
             )}
