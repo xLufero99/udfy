@@ -50,6 +50,7 @@ src/
 │   └── AuthContext.jsx       # AuthProvider: sesión, login, logout y expiración de 2 h
 ├── components/
 │   ├── Layout.jsx            # Cabecera con NavLink por rol, sesión y <Outlet/>
+│   ├── reproductor/          # ReproductorYouTube: iframe oficial + play/pausa/progreso/fin (N4)
 │   ├── ui/                   # Componentes compartidos de UX (A1, A7)
 │   ├── auth/                 # AuthInterceptor: conecta el interceptor con los toasts
 │   └── server/               # ServerGate: despierta el backend antes de mostrar la app (A9)
@@ -88,6 +89,21 @@ await authFetch('/generos', { method: 'POST', body: JSON.stringify({ nombre: 'Ro
 
 En local, `/diagnostico` permite comprobarlo contra la API real: login de prueba, token pegado a mano y botones para ver el `200`, `400`, `403`, `409` y el `401` que redirige al login.
 
+## Reproductor (N4)
+
+`components/reproductor/ReproductorYouTube.jsx` usa la IFrame Player API oficial (no un iframe plano) para poder controlar la reproducción:
+
+```jsx
+<ReproductorYouTube
+  youtubeId={cancion.youtubeId}   // sin youtubeId muestra estado vacío
+  idCancion={cancion.idCancion}
+  titulo={`${cancion.titulo} — ${cancion.nombreArtista}`}  // accesibilidad del iframe
+  onFin={(idCancion) => { /* aquí registrará POST /api/reproducciones la pantalla de oyente */ }}
+/>
+```
+
+Incluye botón reproducir/pausar, barra de progreso con búsqueda (`seekTo`), tiempo `m:ss`, evento de fin (`onFin`) y estados de carga (API de YouTube), error (con reintentar) y vacío. Es responsive (marco 16:9). La demo en `/reproductor` lista el catálogo por género con `cancionesPorGenero` y avisa con un toast cuando termina la reproducción; **no registra la reproducción**: eso corresponde a la pantalla de oyente.
+
 ## Rutas (N3)
 
 React Router 7 con `BrowserRouter`; Cloudflare sirve `index.html` en enlaces profundos (`wrangler.jsonc`: `single-page-application`). `rutas.js` concentra los paths.
@@ -98,6 +114,7 @@ React Router 7 con `BrowserRouter`; Cloudflare sirve `index.html` en enlaces pro
 | `/login` | Formulario de inicio de sesión (N2) | público |
 | `/diagnostico` | Diagnóstico del cliente HTTP (N1) | público |
 | `/403` | Pantalla "Sin permiso" | público |
+| `/reproductor` | Demo del reproductor de YouTube (N4) | autenticado |
 | `/mi-perfil-artista` | Perfil del artista (A2) | ARTISTA |
 | `/mis-canciones` | Mis canciones y edición (A5) | ARTISTA |
 | `/cancion/nueva` | Crear canción (A4) | ARTISTA |

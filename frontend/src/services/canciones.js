@@ -5,6 +5,11 @@ export function cancionesPorArtista(idArtista, page = 0, size = 20) {
   return authRequest(`/canciones/artista/${idArtista}?page=${page}&size=${size}`)
 }
 
+/** GET /api/canciones/genero/{idGenero}?page=&size= → Page<CancionResponse>. Cualquier rol autenticado. */
+export function cancionesPorGenero(idGenero, page = 0, size = 20) {
+  return authRequest(`/canciones/genero/${idGenero}?page=${page}&size=${size}`)
+}
+
 /**
  * POST /api/canciones → 201 CancionResponse. Solo ARTISTA (el artista sale del JWT).
  * Body: { titulo, idGenero, duracionSegundos, youtubeLink, fechaLanzamiento: "yyyy-MM-dd" }

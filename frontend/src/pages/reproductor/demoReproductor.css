@@ -1,0 +1,51 @@
+/* Demo del reproductor (N4). Prefijo "drp-". */
+
+.drp-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.drp-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+}
+
+.drp-fila:first-child {
+  border-top: none;
+}
+
+.drp-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.drp-titulo {
+  color: var(--text-h);
+  overflow-wrap: anywhere;
+}
+
+.drp-meta {
+  font-size: 14px;
+  color: var(--text);
+}
+
+@media (max-width: 480px) {
+  .drp-fila {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .drp-fila .ui-btn {
+    width: 100%;
+  }
+}
