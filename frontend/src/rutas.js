@@ -3,6 +3,7 @@ export const ROUTES = {
   login: '/login',
   diagnostico: '/diagnostico',
   reproductor: '/reproductor',
+  historial: '/historial',
   sinPermiso: '/403',
   perfilArtista: '/mi-perfil-artista',
   topCanciones: '/mis-top-canciones',

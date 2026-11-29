@@ -5,6 +5,7 @@ import { ROUTES } from '../rutas.js'
 import { useToast } from './ui'
 
 const ENLACES_POR_ROL = {
+  OYENTE: [{ to: ROUTES.historial, etiqueta: 'Historial' }],
   ARTISTA: [
     { to: ROUTES.perfilArtista, etiqueta: 'Mi perfil' },
     { to: ROUTES.misCanciones, etiqueta: 'Mis canciones' },
