@@ -11,4 +11,5 @@ export const ROUTES = {
   generosAdmin: '/generos/admin',
   artistasAdmin: '/artistas/admin',
   cuentas: '/cuentas',
+  diseno: '/diseno',
 }

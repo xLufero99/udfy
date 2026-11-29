@@ -1,0 +1,143 @@
+/* Catálogo del sistema de diseño (D1). Prefijo "ds-". Usa solo variables de src/index.css. */
+
+.ds-page {
+  flex: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 56px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  text-align: left;
+}
+
+.ds-page > header h1 {
+  margin: 8px 0 14px;
+}
+
+.ds-page > header p {
+  max-width: 62ch;
+}
+
+.ds-seccion {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.ds-seccion > div > p {
+  max-width: 62ch;
+}
+
+.ds-fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- Colores ---------- */
+
+.ds-colores {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+}
+
+.ds-color {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--bg);
+}
+
+.ds-color__muestra {
+  height: 48px;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--border);
+}
+
+.ds-color__nombre {
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.ds-color code {
+  align-self: flex-start;
+  font-size: 13px;
+}
+
+.ds-color__uso {
+  font-size: 14px;
+}
+
+/* ---------- Tipografía ---------- */
+
+.ds-tipo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--bg);
+}
+
+.ds-tipo h1 {
+  margin: 0;
+}
+
+.ds-pequeno {
+  font-size: 14px;
+}
+
+/* ---------- Formulario ---------- */
+
+.ds-form {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* ---------- Tarjetas de ejemplo ---------- */
+
+.ds-tarjetas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+}
+
+.ds-tarjeta {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--bg);
+}
+
+.ds-tarjeta h3 {
+  margin: 0 0 4px;
+}
+
+/* ---------- Móvil ---------- */
+
+@media (max-width: 640px) {
+  .ds-form {
+    grid-template-columns: 1fr;
+  }
+
+  .ds-fila .ui-btn {
+    flex: 1 1 100%;
+  }
+}

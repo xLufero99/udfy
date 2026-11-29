@@ -1,25 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap');
+@import 'tailwindcss';
+
+/* 
+   D1 · SISTEMA DE DISEÑO DE UDfy
+ */
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
+  /* --- Colores (modo claro) --- */
+  --page: #FFFAFC; /* fondo de la página */
+  --bg: #ffffff; /* superficies: tarjetas, modales, botones */
+  --text: #5d5878; /* texto normal */
+  --text-h: #1C000F; /* títulos y texto fuerte */
+  --border: #dcd9ec;
+  --code-bg: #eceaf7;
+  --accent: #3b3bf0; /* color de marca */
+  --accent-bg: rgba(59, 59, 240, 0.1);
+  --accent-border: rgba(59, 59, 240, 0.5);
+  --on-accent: #ffffff; /* texto sobre el color de marca */
+  --danger: #e5484d;
+  --danger-text: #c62a2f;
+  --danger-bg: rgba(229, 72, 77, 0.1);
+  --success: #30a46c;
+  --success-text: #17794a;
+  --warning: #f5a524;
   --social-bg: rgba(244, 243, 236, 0.5);
   --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+    rgba(26, 20, 51, 0.1) 0 10px 15px -3px, rgba(26, 20, 51, 0.05) 0 4px 6px -2px;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  /* --- Tipografías --- */
+  --sans: 'Figtree', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: 'Bricolage Grotesque', system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
+  /* --- Espacios (escala de 4 px) --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* --- Formas --- */
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 14px;
+
   font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
+  letter-spacing: 0.1px;
   color-scheme: light dark;
   color: var(--text);
-  background: var(--bg);
+  background: var(--page);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -30,26 +60,39 @@
   }
 }
 
+/* Modo oscuro: el navegador lo activa según la configuración del sistema */
 @media (prefers-color-scheme: dark) {
-@import "tailwindcss";
-
-:root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
+  :root {
+    --page: #110f22;
+    --bg: #1a1830;
+    --text: #a8a6bd;
+    --text-h: #f3f2fb;
+    --border: #34314f;
+    --code-bg: #24213c;
+    --accent: #8c8cff;
+    --accent-bg: rgba(140, 140, 255, 0.16);
+    --accent-border: rgba(140, 140, 255, 0.55);
+    --on-accent: #110f22;
+    --danger-text: #ff8589;
+    --success-text: #5fd39a;
     --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+    --shadow: rgba(0, 0, 0, 0.45) 0 10px 15px -3px, rgba(0, 0, 0, 0.3) 0 4px 6px -2px;
   }
+}
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+/* Estas variables también quedan disponibles como clases de Tailwind:
+   bg-accent, text-heading, border-line, etc. */
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--bg);
+  --color-accent: var(--accent);
+  --color-heading: var(--text-h);
+  --color-body: var(--text);
+  --color-line: var(--border);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --font-heading: var(--heading);
+  --font-sans: var(--sans);
 }
 
 body {
@@ -57,9 +100,11 @@ body {
 }
 
 #root {
-  width: 100%;
+  width: 1126px;
   max-width: 100%;
-  margin: 0;
+  margin: 0 auto;
+  text-align: center;
+  border-inline: 1px solid var(--border);
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -67,14 +112,16 @@ body {
 }
 
 h1,
-h2 {
+h2,
+h3 {
   font-family: var(--heading);
-  font-weight: 500;
+  font-weight: 700;
   color: var(--text-h);
 }
 
 h1 {
   font-size: 56px;
+  line-height: 112%;
   letter-spacing: -1.68px;
   margin: 32px 0;
   @media (max-width: 1024px) {
@@ -91,8 +138,18 @@ h2 {
     font-size: 20px;
   }
 }
+h3 {
+  font-size: 18px;
+  line-height: 125%;
+  margin: 0 0 6px;
+}
 p {
   margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 code,

@@ -3,6 +3,7 @@ import { useAuth } from '../auth/authContext.js'
 import { MiniPlayer } from './cola/MiniPlayer.jsx'
 import { ROUTES } from '../rutas.js'
 import { useToast } from './ui'
+import '../app-shell.css'
 
 const ENLACES_POR_ROL = {
   ARTISTA: [
