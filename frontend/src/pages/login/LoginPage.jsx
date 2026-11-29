@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../auth/authContext.js'
 import { ROUTES } from '../../rutas.js'
 import { useToast } from '../../components/ui'
@@ -175,6 +175,9 @@ export default function LoginPage() {
             {enviando ? 'Entrando…' : 'Iniciar sesión'}
           </button>
         </form>
+        <p className="lgn-registro">
+          ¿No tienes cuenta? <Link to={ROUTES.registroOyente}>Regístrate como oyente</Link>
+        </p>
       </section>
     </main>
   )
