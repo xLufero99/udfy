@@ -53,6 +53,7 @@ export function Layout() {
           {enlacesRol.map((enlace) => (
             <EnlaceNav key={enlace.to} to={enlace.to} etiqueta={enlace.etiqueta} />
           ))}
+          {autenticado && <EnlaceNav to={ROUTES.reproductor} etiqueta="Reproductor" />}
           <EnlaceNav to={ROUTES.diagnostico} etiqueta="Cliente HTTP" />
         </nav>
         <div className="shell-sesion">
