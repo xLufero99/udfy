@@ -1,0 +1,92 @@
+/*Registro. Prefijo "reg-". */
+
+.reg-page {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px 16px;
+  box-sizing: border-box;
+}
+
+.reg-card {
+  width: min(520px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: 28px 24px;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+
+.reg-card h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: -0.5px;
+}
+
+.reg-subtitulo {
+  margin: -8px 0 0;
+}
+
+.reg-card form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.reg-ver {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 32px;
+  font-size: 15px;
+  color: var(--text-h);
+  cursor: pointer;
+}
+
+.reg-ver input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.reg-error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-m);
+  border: 1px solid var(--danger);
+  background: var(--danger-bg);
+  color: var(--text-h);
+}
+
+.reg-enviar {
+  width: 100%;
+}
+
+.reg-pie {
+  text-align: center;
+  font-size: 15px;
+}
+
+.reg-pie a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .reg-page {
+    padding: 24px 12px;
+  }
+
+  .reg-card {
+    padding: 20px 16px;
+  }
+}

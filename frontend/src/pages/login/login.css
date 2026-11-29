@@ -131,3 +131,14 @@
     width: 100%;
   }
 }
+
+.lgn-registro {
+  text-align: center;
+  font-size: 15px;
+}
+
+.lgn-registro a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+}
