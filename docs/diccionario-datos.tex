@@ -1,0 +1,255 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{udazul}{RGB}{26, 35, 126}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{\textbf{UDfy Music}\\[4pt]\Large Diccionario de datos}
+\author{Equipo UDfy}
+\date{Noviembre de 2026}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\noindent
+Diccionario de datos de la base de datos de UDfy, plataforma de streaming musical de la
+Universidad Distrital. El esquema vive en PostgreSQL (Supabase, pooler puerto 5432, SSL
+obligatorio) y \textbf{no} lo gestiona JPA (\texttt{ddl-auto=none}): las tablas y sus reglas
+son anteriores al backend. Este documento describe cada entidad, sus columnas, tipos,
+restricciones y relaciones, a partir de las entidades JPA del backend, las reglas de negocio
+de la base de datos y el contrato expuesto en la API.
+\end{abstract}
+
+\section{Convenciones generales}
+
+\begin{itemize}
+  \item Los identificadores (\texttt{id\_*}) son \texttt{BIGINT} con
+        \texttt{GENERATED ALWAYS AS IDENTITY}: jamás se envían en un \texttt{INSERT}.
+  \item Los textos (\texttt{VARCHAR}) tienen su longitud definida en el esquema; ante un
+        exceso de caracteres la base responde el error 22001 (valor demasiado largo).
+  \item Las marcas de tiempo son \texttt{TIMESTAMPTZ}; las columnas
+        \texttt{fecha\_registro}, \texttt{fecha\_reproduccion} y \texttt{fecha\_creacion}
+        las llena la base con \texttt{now()} (el backend solo las lee).
+  \item Los errores de la base se traducen a HTTP en un formato único:
+        \texttt{\{timestamp, status, error, message, path\}}.
+\end{itemize}
+
+\section{Entidad \texttt{genero}}
+
+Catálogo de géneros musicales.
+
+\begin{longtable}{@{}L{2.9cm} L{3.0cm} L{0.9cm} L{8.0cm}@{}}
+\toprule
+\textbf{Campo} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Restricciones y descripción} \\
+\midrule
+\endhead
+\texttt{id\_genero} & \texttt{BIGINT} IDENTITY & No &
+  Llave primaria. Generada siempre por la base. \\
+\texttt{nombre} & \texttt{VARCHAR} & No &
+  Nombre del género. \textbf{UNIQUE}: un duplicado responde 409
+  (\emph{Duplicate entry}). \\
+\bottomrule
+\end{longtable}
+
+\section{Entidad \texttt{artista}}
+
+Artistas publicados en el catálogo.
+
+\begin{longtable}{@{}L{2.9cm} L{3.0cm} L{0.9cm} L{8.0cm}@{}}
+\toprule
+\textbf{Campo} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Restricciones y descripción} \\
+\midrule
+\endhead
+\texttt{id\_artista} & \texttt{BIGINT} IDENTITY & No &
+  Llave primaria. \\
+\texttt{nombre} & \texttt{VARCHAR} & No &
+  Nombre artístico. \\
+\texttt{pais} & \texttt{VARCHAR} & No &
+  País del artista. \\
+\texttt{edad} & \texttt{INTEGER} & No &
+  Edad en años; restringida entre 1 y 119 (CHECK 23514 $\rightarrow$ 400). \\
+\texttt{id\_genero} & \texttt{BIGINT} & No &
+  Llave foránea hacia \texttt{genero(id\_genero)}: género principal. \\
+\bottomrule
+\end{longtable}
+
+\section{Entidad \texttt{cancion}}
+
+Canciones del catálogo, asociadas a un artista y un género.
+
+\begin{longtable}{@{}L{2.9cm} L{3.0cm} L{0.9cm} L{8.0cm}@{}}
+\toprule
+\textbf{Campo} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Restricciones y descripción} \\
+\midrule
+\endhead
+\texttt{id\_cancion} & \texttt{BIGINT} IDENTITY & No &
+  Llave primaria. \\
+\texttt{titulo} & \texttt{VARCHAR} & No &
+  Título de la canción. \\
+\texttt{id\_artista} & \texttt{BIGINT} & No &
+  FK hacia \texttt{artista(id\_artista)}. Con \texttt{ON DELETE RESTRICT}:
+  no se elimina un artista que tenga canciones (409). \\
+\texttt{id\_genero} & \texttt{BIGINT} & No &
+  FK hacia \texttt{genero(id\_genero)}. \\
+\texttt{duracion\_segundos} & \texttt{INTEGER} & No &
+  Duración en segundos; debe ser mayor que cero (RN-03, CHECK). \\
+\texttt{fecha\_lanzamiento} & \texttt{DATE} & No &
+  Fecha de lanzamiento; debe ser $\geq$ 1900-01-01 (RN-09, CHECK). \\
+\texttt{youtube\_id} & \texttt{VARCHAR(11)} & Sí &
+  Identificador del video de YouTube; \texttt{NULL} si no hay video. El
+  backend lo extrae del link y valida \texttt{\^[A-Za-z0-9\_-]\{11\}\$}. \\
+\bottomrule
+\end{longtable}
+
+\section{Entidad \texttt{usuario}}
+
+Perfil del oyente que escucha música.
+
+\begin{longtable}{@{}L{2.9cm} L{3.0cm} L{0.9cm} L{8.0cm}@{}}
+\toprule
+\textbf{Campo} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Restricciones y descripción} \\
+\midrule
+\endhead
+\texttt{id\_usuario} & \texttt{BIGINT} IDENTITY & No &
+  Llave primaria. \\
+\texttt{nombre} & \texttt{VARCHAR} & No &
+  Nombre del oyente. \\
+\texttt{pais} & \texttt{VARCHAR} & No &
+  País del oyente. \\
+\texttt{edad} & \texttt{INTEGER} & No &
+  Edad en años; restringida entre 1 y 119 (CHECK). \\
+\texttt{fecha\_registro} & \texttt{TIMESTAMPTZ} & No &
+  Asignada por la base (\texttt{DEFAULT now()}); el trigger RN-10 la usa
+  como límite inferior de las reproducciones del usuario. \\
+\bottomrule
+\end{longtable}
+
+\section{Entidad \texttt{reproduccion}}
+
+Cada escucha registrada de una canción por un oyente.
+
+\begin{longtable}{@{}L{2.9cm} L{3.0cm} L{0.9cm} L{8.0cm}@{}}
+\toprule
+\textbf{Campo} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Restricciones y descripción} \\
+\midrule
+\endhead
+\texttt{id\_reproduccion} & \texttt{BIGINT} IDENTITY & No &
+  Llave primaria. \\
+\texttt{id\_usuario} & \texttt{BIGINT} & No &
+  FK hacia \texttt{usuario(id\_usuario)}; sale del JWT, nunca del cuerpo
+  de la petición. \\
+\texttt{id\_cancion} & \texttt{BIGINT} & No &
+  FK hacia \texttt{cancion(id\_cancion)}; debe existir (RN-06). \\
+\texttt{fecha\_reproduccion} & \texttt{TIMESTAMPTZ} & No &
+  \texttt{DEFAULT now()}. El trigger RN-10 rechaza reproducciones
+  anteriores al registro del usuario (P0001 $\rightarrow$ 400). \\
+\texttt{minutos\_reproducidos} & \texttt{NUMERIC(6,2)} & Sí &
+  Minutos escuchados; máximo 9999,99 (22003 $\rightarrow$ 400). \\
+\texttt{completada} & \texttt{BOOLEAN} & Sí &
+  Indica si la reproducción llegó al final de la pista. \\
+\bottomrule
+\end{longtable}
+
+\section{Entidad \texttt{cuenta}}
+
+Credenciales de acceso y rol de cada usuario de la plataforma.
+
+\begin{longtable}{@{}L{2.9cm} L{3.0cm} L{0.9cm} L{8.0cm}@{}}
+\toprule
+\textbf{Campo} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Restricciones y descripción} \\
+\midrule
+\endhead
+\texttt{id\_cuenta} & \texttt{BIGINT} IDENTITY & No &
+  Llave primaria; es el \texttt{sub} del JWT. \\
+\texttt{email} & \texttt{VARCHAR} & No &
+  Correo electrónico. \textbf{UNIQUE} y guardado siempre en minúsculas
+  (normalización de la aplicación). \\
+\texttt{password\_hash} & \texttt{VARCHAR} & No &
+  Hash BCrypt de la contraseña; nunca se expone por la API. \\
+\texttt{rol} & \texttt{VARCHAR} & No &
+  Rol de la cuenta: \texttt{OYENTE}, \texttt{ARTISTA}, \texttt{ANALISTA}
+  o \texttt{ADMIN}. \texttt{ANALISTA} y \texttt{ADMIN} solo los crea un
+  administrador. \\
+\texttt{id\_usuario} & \texttt{BIGINT} & Sí &
+  FK hacia \texttt{usuario(id\_usuario)}; presente solo cuando
+  \texttt{rol} = OYENTE. \\
+\texttt{id\_artista} & \texttt{BIGINT} & Sí &
+  FK hacia \texttt{artista(id\_artista)}; presente solo cuando
+  \texttt{rol} = ARTISTA. \\
+\texttt{fecha\_creacion} & \texttt{TIMESTAMPTZ} & No &
+  \texttt{DEFAULT now()}. \\
+\bottomrule
+\end{longtable}
+
+\section{Relaciones}
+
+\begin{longtable}{@{}L{4.6cm} L{4.6cm} L{5.6cm}@{}}
+\toprule
+\textbf{Columna} & \textbf{Referencia} & \textbf{Nota} \\
+\midrule
+\endhead
+\texttt{artista.id\_genero} & \texttt{genero.id\_genero} &
+  Género principal del artista. \\
+\texttt{cancion.id\_artista} & \texttt{artista.id\_artista} &
+  ON DELETE RESTRICT: impide borrar artistas con canciones. \\
+\texttt{cancion.id\_genero} & \texttt{genero.id\_genero} &
+  Género de la canción. \\
+\texttt{reproduccion.id\_usuario} & \texttt{usuario.id\_usuario} &
+  Oyente que escuchó. \\
+\texttt{reproduccion.id\_cancion} & \texttt{cancion.id\_cancion} &
+  Canción escuchada. \\
+\texttt{cuenta.id\_usuario} & \texttt{usuario.id\_usuario} &
+  Solo para cuentas OYENTE. \\
+\texttt{cuenta.id\_artista} & \texttt{artista.id\_artista} &
+  Solo para cuentas ARTISTA. \\
+\bottomrule
+\end{longtable}
+
+\section{Roles de PostgreSQL (NOLOGIN)}
+
+La autorización se resuelve en dos niveles: reglas por endpoint en Spring
+Security y \texttt{SET LOCAL ROLE} dentro de cada transacción, según el
+claim \texttt{rol} del JWT.
+
+\begin{longtable}{@{}L{3.4cm} L{4.0cm} L{7.4cm}@{}}
+\toprule
+\textbf{Rol} & \textbf{Cuenta asociada} & \textbf{Uso} \\
+\midrule
+\endhead
+\texttt{rol\_oyente} & OYENTE & Consulta de catálogo, perfil, historial y recomendaciones. \\
+\texttt{rol\_artista} & ARTISTA & Administración de su perfil, sus canciones y su top. \\
+\texttt{rol\_analista} & ANALISTA & Consulta de los cinco reportes. \\
+\texttt{rol\_admin} & ADMIN & Además de los reportes: cuentas, géneros y artistas. \\
+\bottomrule
+\end{longtable}
+
+\section{Reglas de negocio impuestas por la base}
+
+\begin{longtable}{@{}L{1.8cm} L{13.0cm}@{}}
+\toprule
+\textbf{RN} & \textbf{Regla} \\
+\midrule
+\endhead
+RN-02/08 & Una canción pertenece a un artista; no se elimina un artista con canciones (409). \\
+RN-03 & La duración de la canción es mayor que cero. \\
+RN-06 & Toda reproducción exige un usuario y una canción existentes. \\
+RN-09 & La fecha de lanzamiento es posterior o igual a 1900-01-01. \\
+RN-10 & Trigger: una reproducción no puede ser anterior al registro del usuario (400). \\
+--- & La edad de usuarios y artistas está entre 1 y 119. \\
+\bottomrule
+\end{longtable}
+
+\end{document}

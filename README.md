@@ -7,7 +7,8 @@ Plataforma de streaming musical para proyecto de BD.
 ```
 udfy/
 ├── backend/        # API REST (Spring Boot 4.1.x, Java 21, PostgreSQL/Supabase)
-└── frontend/       # Frontend (React + Vite)
+├── frontend/       # Frontend (React 19 + Vite 8, desplegado en Cloudflare Pages)
+└── docs/           # Documentación (diccionario de datos en LaTeX)
 ```
 
 ---
@@ -100,7 +101,33 @@ Pruebas unitarias (JUnit + Mockito) sin contexto Spring y sin tocar Supabase.
 
 ## Frontend — `frontend/`
 
-Frontend pendiente, esta en preparacion del stack en este momento
+Cliente web de UDfy, desplegado automáticamente en Cloudflare Pages
+(`https://udfy.pages.dev`) con cada commit en `main`. Consume la API REST
+descrita arriba. El detalle completo está en
+[`frontend/README.md`](./frontend/README.md) y el contrato del backend en
+[`frontend/guia_para_frontend.md`](./frontend/guia_para_frontend.md).
+
+### Stack
+- React 19 · Vite 8 · React Router 7 · Tailwind CSS 4 (tokens CSS propios) · Oxlint
+- JavaScript, sin TypeScript. Sin librerías de gráficas: las del dashboard son CSS puro.
+### Cómo ejecutar
+
+```bash
+cd frontend
+npm install
+cp .env.example .env   # VITE_API_URL=https://udfy-production.up.railway.app/api
+npm run dev            # http://localhost:5173
+```
+
+Antes de cada commit: `npm run lint` y `npm run build`.
+
+---
+
+## Documentación — `docs/`
+
+- **Diccionario de datos** ([`docs/diccionario-datos.pdf`](./docs/diccionario-datos.pdf),
+  fuente en [`docs/diccionario-datos.tex`](./docs/diccionario-datos.tex)): entidades,
+  columnas, tipos, restricciones, relaciones y reglas de negocio de la base de datos.
 
 ---
 
