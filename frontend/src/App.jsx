@@ -17,7 +17,7 @@ import LoginPage from './pages/login/LoginPage.jsx'
 import ReproductorPage from './pages/reproductor/ReproductorPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import SinPermisoPage from './pages/SinPermisoPage.jsx'
-import DisenoPage from './pages/diseno/disenoPage.jsx'
+import DisenoPage from './pages/diseno/DisenoPage.jsx'
 
 function Inicio() {
   const { rol } = useAuth()
