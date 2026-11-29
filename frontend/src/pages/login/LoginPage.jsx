@@ -8,6 +8,13 @@ import './login.css'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
+const DESTINO_POR_ROL = {
+  OYENTE: ROUTES.home,
+  ARTISTA: ROUTES.misCanciones,
+  ADMIN: ROUTES.cuentas,
+  ANALISTA: ROUTES.reportes,
+}
+
 function validar({ email, password }) {
   const errores = {}
   if (!email.trim()) errores.email = 'Escribe tu correo.'
@@ -81,8 +88,8 @@ export default function LoginPage() {
 
     setEnviando(true)
     try {
-      await iniciaSesion({ email: credenciales.email, password: credenciales.password })
-      navigate(ROUTES.home, { replace: true })
+      const nueva = await iniciaSesion({ email: credenciales.email, password: credenciales.password })
+      navigate(DESTINO_POR_ROL[nueva?.rol] ?? ROUTES.home, { replace: true })
     } catch (error) {
       setErrorGeneral(mensajeErrorAuth(error))
     } finally {

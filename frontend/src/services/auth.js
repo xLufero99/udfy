@@ -1,4 +1,5 @@
 import { apiFetch } from '../api.js'
+import { getErrorMessage } from '../components/ui/errorMessages.js'
 
 export function iniciarSesion({ email, password }) {
   return apiFetch('/auth/login', {
@@ -15,6 +16,6 @@ export function mensajeErrorAuth(error) {
     case 'Validation failed':
       return 'Revisa los datos: escribe un correo válido y tu contraseña.'
     default:
-      return error
+      return getErrorMessage(error)
   }
 }
