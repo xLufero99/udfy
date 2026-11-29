@@ -11,7 +11,7 @@ import CrearCancionPage from './pages/artista/CrearCancionPage.jsx'
 import MisCancionesPage from './pages/artista/MisCancionesPage.jsx'
 import DiagnosticoHttpPage from './pages/diagnostico/DiagnosticoHttpPage.jsx'
 import LoginPage from './pages/login/LoginPage.jsx'
-import DemoReproductorPage from './pages/reproductor/DemoReproductorPage.jsx'
+import ReproductorPage from './pages/reproductor/ReproductorPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import SinPermisoPage from './pages/SinPermisoPage.jsx'
 
@@ -45,7 +45,7 @@ export default function App() {
         <Route path={ROUTES.sinPermiso} element={<SinPermisoPage />} />
 
         <Route element={<ProtectedRoute />}>
-          <Route path={ROUTES.reproductor} element={<DemoReproductorPage />} />
+          <Route path={ROUTES.reproductor} element={<ReproductorPage />} />
         </Route>
 
         <Route element={<ProtectedRoute roles={['ARTISTA']} />}>

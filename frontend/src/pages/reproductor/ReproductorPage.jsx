@@ -1,22 +1,26 @@
 import { useEffect, useState } from 'react'
+import { useAuth } from '../../auth/authContext.js'
 import ReproductorYouTube from '../../components/reproductor/ReproductorYouTube.jsx'
 import { AsyncContent, EmptyState, Pagination, SkeletonList, useToast } from '../../components/ui'
 import { listarGeneros } from '../../services/generos.js'
 import { cancionesPorGenero } from '../../services/canciones.js'
+import { aMinutos, mensajeErrorReproduccion, registrarReproduccion } from '../../services/reproducciones.js'
 import { formatearDuracion } from '../../utils/format.js'
 import '../admin/admin.css'
-import './demoReproductor.css'
+import './reproductorPage.css'
 
 const PAGE_SIZE = 10
 
 /**
- * N4 · Demo del reproductor de YouTube.
- * Ruta: /reproductor, cualquier rol autenticado. El registro de la
- * reproducción (POST /api/reproducciones) lo hará la pantalla de
- * oyente usando el callback onFin del reproductor.
+ * N4/N5 · Reproductor con registro de reproducciones.
+ * Ruta: /reproductor, cualquier rol autenticado. El registro en
+ * POST /api/reproducciones (N5) se hace al terminar la canción o al
+ * cambiar de pista; solo para cuentas OYENTE.
  */
-export default function DemoReproductorPage() {
+export default function ReproductorPage() {
   const toast = useToast()
+  const { rol } = useAuth()
+  const esOyente = rol === 'OYENTE'
 
   const [generos, setGeneros] = useState(null)
   const [errorGeneros, setErrorGeneros] = useState(null)
@@ -68,6 +72,19 @@ export default function DemoReproductorPage() {
     }
   }, [idGenero, pagina, recargasCanciones])
 
+  async function registrar(idCancion, segundos, completada) {
+    if (!esOyente || !idCancion || !(segundos > 0)) return
+    const minutos = aMinutos(segundos)
+    try {
+      const respuesta = await registrarReproduccion({ idCancion, minutosReproducidos: minutos, completada })
+      toast.success(
+        `Reproducción registrada (#${respuesta?.idReproduccion ?? '—'}) · ${minutos} min${completada ? ' · completada' : ''}`,
+      )
+    } catch (error) {
+      toast.error(mensajeErrorReproduccion(error))
+    }
+  }
+
   function recargarCanciones(nuevaPagina = pagina) {
     setSeleccionada(null)
     setCargandoCanciones(true)
@@ -86,6 +103,14 @@ export default function DemoReproductorPage() {
           Elige un género y una canción: el reproductor usa el iframe oficial de YouTube con play,
           pausa, barra de progreso y aviso de fin.
         </p>
+        {esOyente ? (
+          <p className="adm-hint">
+            Registramos la reproducción automáticamente al terminar la canción o al cambiar de
+            pista.
+          </p>
+        ) : (
+          <p className="adm-hint">Las reproducciones se registran solo para cuentas OYENTE.</p>
+        )}
       </header>
 
       <section className="adm-panel">
@@ -134,7 +159,8 @@ export default function DemoReproductorPage() {
             youtubeId={seleccionada.youtubeId}
             idCancion={seleccionada.idCancion}
             titulo={`${seleccionada.titulo} — ${seleccionada.nombreArtista}`}
-            onFin={(idCancion) => toast.success(`Fin de la reproducción (canción #${idCancion})`)}
+            onFin={(idCancion, segundos) => registrar(idCancion, segundos, true)}
+            onInterrumpida={(idCancion, segundos) => registrar(idCancion, segundos, false)}
           />
         </section>
       )}

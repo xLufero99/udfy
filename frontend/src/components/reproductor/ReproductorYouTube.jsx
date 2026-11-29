@@ -39,12 +39,15 @@ function cargarApiYouTube() {
   return promesaApi
 }
 
-export default function ReproductorYouTube({ youtubeId, idCancion, titulo, onFin }) {
+export default function ReproductorYouTube({ youtubeId, idCancion, titulo, onFin, onInterrumpida }) {
   const marcoRef = useRef(null)
   const playerRef = useRef(null)
   const intervaloRef = useRef(null)
   const onFinRef = useRef(onFin)
+  const onInterrumpidaRef = useRef(onInterrumpida)
   const tituloRef = useRef(titulo)
+  const progresoRef = useRef({ actual: 0, total: 0 })
+  const terminoRef = useRef(false)
 
   const [youtubeIdActual, setYoutubeIdActual] = useState(youtubeId)
   const [estado, setEstado] = useState('cargando')
@@ -56,6 +59,10 @@ export default function ReproductorYouTube({ youtubeId, idCancion, titulo, onFin
   useEffect(() => {
     onFinRef.current = onFin
   }, [onFin])
+
+  useEffect(() => {
+    onInterrumpidaRef.current = onInterrumpida
+  }, [onInterrumpida])
 
   useEffect(() => {
     tituloRef.current = titulo
@@ -72,7 +79,9 @@ export default function ReproductorYouTube({ youtubeId, idCancion, titulo, onFin
   const actualizarProgreso = useCallback(() => {
     const player = playerRef.current
     if (!player?.getCurrentTime) return
-    setProgreso({ actual: player.getCurrentTime() ?? 0, total: player.getDuration?.() ?? 0 })
+    const nuevo = { actual: player.getCurrentTime() ?? 0, total: player.getDuration?.() ?? 0 }
+    progresoRef.current = nuevo
+    setProgreso(nuevo)
   }, [])
 
   const detenerIntervalo = useCallback(() => {
@@ -86,7 +95,9 @@ export default function ReproductorYouTube({ youtubeId, idCancion, titulo, onFin
     if (!youtubeId) return undefined
 
     const marco = marcoRef.current
+    const cancionId = idCancion
     let cancelado = false
+    terminoRef.current = false
 
     cargarApiYouTube()
       .then((YT) => {
@@ -121,7 +132,8 @@ export default function ReproductorYouTube({ youtubeId, idCancion, titulo, onFin
               actualizarProgreso()
 
               if (nuevo === ESTADO_YT.ENDED) {
-                onFinRef.current?.(idCancion)
+                terminoRef.current = true
+                onFinRef.current?.(cancionId, progresoRef.current.actual)
               }
             },
             onError: () => {
@@ -141,6 +153,11 @@ export default function ReproductorYouTube({ youtubeId, idCancion, titulo, onFin
     return () => {
       cancelado = true
       detenerIntervalo()
+
+      if (!terminoRef.current && progresoRef.current.actual > 0) {
+        onInterrumpidaRef.current?.(cancionId, progresoRef.current.actual)
+      }
+
       try {
         playerRef.current?.destroy?.()
       } catch {
@@ -209,6 +226,7 @@ export default function ReproductorYouTube({ youtubeId, idCancion, titulo, onFin
           aria-label="Barra de progreso del video"
           onChange={(evento) => {
             const segundos = Number(evento.target.value)
+            progresoRef.current = { ...progresoRef.current, actual: segundos }
             setProgreso((p) => ({ ...p, actual: segundos }))
             playerRef.current?.seekTo?.(segundos, true)
           }}

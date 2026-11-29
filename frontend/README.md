@@ -56,7 +56,7 @@ src/
 │   └── server/               # ServerGate: despierta el backend antes de mostrar la app (A9)
 ├── services/                 # Una función por endpoint
 │   ├── http.js               # authRequest (Bearer) y leerClaims (JWT)
-│   ├── generos.js · artistas.js · canciones.js · cuentas.js
+│   ├── generos.js · artistas.js · canciones.js · cuentas.js · reproducciones.js
 ├── pages/
 │   ├── admin/                # Géneros, artistas y cuentas (A6, A7, A8) + admin.css compartido
 │   ├── artista/              # Perfil, top, crear y mis canciones (A2–A5) + CancionForm
@@ -98,11 +98,14 @@ En local, `/diagnostico` permite comprobarlo contra la API real: login de prueba
   youtubeId={cancion.youtubeId}   // sin youtubeId muestra estado vacío
   idCancion={cancion.idCancion}
   titulo={`${cancion.titulo} — ${cancion.nombreArtista}`}  // accesibilidad del iframe
-  onFin={(idCancion) => { /* aquí registrará POST /api/reproducciones la pantalla de oyente */ }}
+  onFin={(idCancion, segundos) => registrar(idCancion, segundos, true)}
+  onInterrumpida={(idCancion, segundos) => registrar(idCancion, segundos, false)}
 />
 ```
 
-Incluye botón reproducir/pausar, barra de progreso con búsqueda (`seekTo`), tiempo `m:ss`, evento de fin (`onFin`) y estados de carga (API de YouTube), error (con reintentar) y vacío. Es responsive (marco 16:9). La demo en `/reproductor` lista el catálogo por género con `cancionesPorGenero` y avisa con un toast cuando termina la reproducción; **no registra la reproducción**: eso corresponde a la pantalla de oyente.
+Incluye botón reproducir/pausar, barra de progreso con búsqueda (`seekTo`), tiempo `m:ss` y estados de carga (API de YouTube), error (con reintentar) y vacío. Es responsive (marco 16:9).
+
+**Registro de reproducciones (N5):** la página `/reproductor` llama a `POST /api/reproducciones` (solo OYENTE) mediante `services/reproducciones.js` al **terminar la canción** (`onFin`, `completada: true`) o al **cambiar de pista / salir** (`onInterrumpida`, `completada: false`), enviando los segundos escuchados convertidos a minutos con `aMinutos` (2 decimales). El `id_usuario` sale del JWT y nunca se envía. Si la canción ya terminó, el cambio de pista no duplica el registro.
 
 ## Rutas (N3)
 
@@ -114,7 +117,7 @@ React Router 7 con `BrowserRouter`; Cloudflare sirve `index.html` en enlaces pro
 | `/login` | Formulario de inicio de sesión (N2) | público |
 | `/diagnostico` | Diagnóstico del cliente HTTP (N1) | público |
 | `/403` | Pantalla "Sin permiso" | público |
-| `/reproductor` | Demo del reproductor de YouTube (N4) | autenticado |
+| `/reproductor` | Reproductor con registro de reproducciones (N4, N5) | autenticado |
 | `/mi-perfil-artista` | Perfil del artista (A2) | ARTISTA |
 | `/mis-canciones` | Mis canciones y edición (A5) | ARTISTA |
 | `/cancion/nueva` | Crear canción (A4) | ARTISTA |
