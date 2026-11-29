@@ -179,7 +179,7 @@
 .ui-btn--primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .ui-btn--primary:hover:not(:disabled) {
@@ -297,7 +297,7 @@
 .ui-pagination__page[aria-current='page'] {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .ui-pagination__ellipsis {
@@ -414,4 +414,82 @@
   .ui-toast {
     animation: none;
   }
+}
+
+/* ---------- Campos de formulario ---------- */
+
+.ui-btn[aria-busy='true'] {
+  cursor: progress;
+}
+
+.ui-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.ui-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.ui-input {
+  font: inherit;
+  font-size: 16px;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: var(--radius-m);
+  border: 2px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+}
+
+.ui-input::placeholder {
+  color: var(--text);
+  opacity: 0.7;
+}
+
+.ui-input:hover:not(:disabled) {
+  border-color: var(--accent-border);
+}
+
+.ui-input:focus-visible {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent-border);
+  outline-offset: 0;
+}
+
+.ui-input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ui-input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.ui-field__hint {
+  margin: 0;
+  font-size: 14px;
+}
+
+.ui-field__error {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--danger-text);
+}
+
+.ui-btn--danger-outline {
+  color: var(--danger-text);
+  border-color: rgba(229, 72, 77, 0.5);
+}
+
+.ui-btn--danger-outline:hover:not(:disabled) {
+  background: var(--danger-bg);
+  border-color: var(--danger);
 }

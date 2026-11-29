@@ -1,5 +1,8 @@
 // Componentes compartidos de UX (issue A1). Importar desde aquí:
 // import { SkeletonCards, EmptyState, AsyncContent, Pagination, useToast } from '../components/ui'
+export { Button } from './Button.jsx'
+export { Input, Select } from './Field.jsx'
+export { Modal } from './Modal.jsx'
 export { Skeleton, SkeletonText, SkeletonCards, SkeletonList } from './Skeleton.jsx'
 export { EmptyState, ErrorState, AsyncContent } from './States.jsx'
 export { Pagination } from './Pagination.jsx'
