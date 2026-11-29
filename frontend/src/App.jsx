@@ -13,6 +13,7 @@ import CrearCancionPage from './pages/artista/CrearCancionPage.jsx'
 import MisCancionesPage from './pages/artista/MisCancionesPage.jsx'
 import InicioOyentePage from './pages/oyente/InicioOyentePage.jsx'
 import HistorialPage from './pages/oyente/HistorialPage.jsx'
+import DashboardReportesPage from './pages/analista/DashboardReportesPage.jsx'
 import DiagnosticoHttpPage from './pages/diagnostico/DiagnosticoHttpPage.jsx'
 import LoginPage from './pages/login/LoginPage.jsx'
 import ReproductorPage from './pages/reproductor/ReproductorPage.jsx'
@@ -60,6 +61,10 @@ export default function App() {
 
         <Route element={<ProtectedRoute roles={['OYENTE']} />}>
           <Route path={ROUTES.historial} element={<HistorialPage />} />
+        </Route>
+
+        <Route element={<ProtectedRoute roles={['ANALISTA', 'ADMIN']} />}>
+          <Route path={ROUTES.reportes} element={<DashboardReportesPage />} />
         </Route>
 
         <Route element={<ProtectedRoute roles={['ARTISTA']} />}>
