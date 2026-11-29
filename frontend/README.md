@@ -57,7 +57,7 @@ src/
 │   └── server/               # ServerGate: despierta el backend antes de mostrar la app (A9)
 ├── services/                 # Una función por endpoint
 │   ├── http.js               # authRequest (Bearer) y leerClaims (JWT)
-│   ├── generos.js · artistas.js · canciones.js · cuentas.js · reproducciones.js · recomendaciones.js
+│   ├── generos.js · artistas.js · canciones.js · cuentas.js · reproducciones.js · recomendaciones.js · reportes.js
 │   │   └── (reproducciones.js: registrar + miHistorial)
 ├── pages/
 │   ├── admin/                # Géneros, artistas y cuentas (A6, A7, A8) + admin.css compartido
@@ -149,6 +149,17 @@ pantallas.
 - Con la cola vacía el mini-player desaparece; los toasts se elevan para
   no tapar la barra.
 
+## Dashboard de reportes (N9)
+
+`/reportes` (roles ANALISTA y ADMIN) reúne los cinco reportes del
+backend en una sola pantalla con gráficas en CSS puro
+(`components/reportes/Graficas.jsx`, sin librerías): columnas para las
+series de tiempo (reproducciones por mes y usuarios por año, `limit`
+24) y barras horizontales para los top (reproducciones por canción,
+minutos por oyente y minutos por género, paginados con `page`/`size`
+leídos desde `Page.content`). Cada sección maneja carga, error con
+reintentar y vacío. Las series agrupan en zona America/Bogota.
+
 ## Rutas (N3)
 
 React Router 7 con `BrowserRouter`; Cloudflare sirve `index.html` en enlaces profundos (`wrangler.jsonc`: `single-page-application`). `rutas.js` concentra los paths.
@@ -161,6 +172,7 @@ React Router 7 con `BrowserRouter`; Cloudflare sirve `index.html` en enlaces pro
 | `/403` | Pantalla "Sin permiso" | público |
 | `/reproductor` | Reproductor con registro de reproducciones (N4, N5) | autenticado |
 | `/historial` | Historial de reproducciones del oyente (N8) | OYENTE |
+| `/reportes` | Dashboard con los cinco reportes (N9) | ANALISTA, ADMIN |
 | *(todas)* | Mini-player fijo con cola de reproducción (N6) | con canción en cola |
 | `/mi-perfil-artista` | Perfil del artista (A2) | ARTISTA |
 | `/mis-canciones` | Mis canciones y edición (A5) | ARTISTA |

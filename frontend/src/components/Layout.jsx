@@ -6,6 +6,7 @@ import { useToast } from './ui'
 
 const ENLACES_POR_ROL = {
   OYENTE: [{ to: ROUTES.historial, etiqueta: 'Historial' }],
+  ANALISTA: [{ to: ROUTES.reportes, etiqueta: 'Reportes' }],
   ARTISTA: [
     { to: ROUTES.perfilArtista, etiqueta: 'Mi perfil' },
     { to: ROUTES.misCanciones, etiqueta: 'Mis canciones' },
@@ -13,6 +14,7 @@ const ENLACES_POR_ROL = {
     { to: ROUTES.topCanciones, etiqueta: 'Top' },
   ],
   ADMIN: [
+    { to: ROUTES.reportes, etiqueta: 'Reportes' },
     { to: ROUTES.generosAdmin, etiqueta: 'Géneros' },
     { to: ROUTES.artistasAdmin, etiqueta: 'Artistas' },
     { to: ROUTES.cuentas, etiqueta: 'Cuentas' },

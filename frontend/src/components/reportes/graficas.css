@@ -1,0 +1,108 @@
+/* Gráficas en CSS puro (N9). Prefijo "grf-". */
+
+/* ---------- Barras horizontales ---------- */
+
+.grf-barras {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.grf-barra {
+  display: grid;
+  grid-template-columns: minmax(120px, 38%) 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.grf-barra__etiqueta {
+  color: var(--text-h);
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.grf-barra__pista {
+  display: block;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--accent-bg);
+  overflow: hidden;
+}
+
+.grf-barra__lleno {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.grf-barra__valor {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--text-h);
+  white-space: nowrap;
+}
+
+/* ---------- Columnas (series de tiempo) ---------- */
+
+.grf-columnas {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.grf-columna {
+  flex: 1 0 42px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.grf-columna__valor {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.grf-columna__cuerpo {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 150px;
+  border-bottom: 1px solid var(--border);
+}
+
+.grf-columna__lleno {
+  display: block;
+  width: 100%;
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+  background: var(--accent);
+}
+
+.grf-columna__etiqueta {
+  font-size: 11px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grf-barra__lleno,
+  .grf-columna__lleno {
+    transition: none;
+  }
+}

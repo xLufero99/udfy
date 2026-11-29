@@ -4,6 +4,7 @@ export const ROUTES = {
   diagnostico: '/diagnostico',
   reproductor: '/reproductor',
   historial: '/historial',
+  reportes: '/reportes',
   sinPermiso: '/403',
   perfilArtista: '/mi-perfil-artista',
   topCanciones: '/mis-top-canciones',
