@@ -1,5 +1,6 @@
 import { Link, Route, Routes } from 'react-router-dom'
 import { ProtectedRoute } from './auth/ProtectedRoute.jsx'
+import { ColaProvider } from './components/cola/ColaProvider.jsx'
 import { Layout } from './components/Layout.jsx'
 import { ROUTES } from './rutas.js'
 import AdminArtistasPage from './pages/admin/AdminArtistasPage.jsx'
@@ -37,6 +38,7 @@ function Portada() {
 
 export default function App() {
   return (
+    <ColaProvider>
     <Routes>
       <Route element={<Layout />}>
         <Route path={ROUTES.home} element={<Portada />} />
@@ -64,5 +66,6 @@ export default function App() {
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
+    </ColaProvider>
   )
 }
