@@ -1,4 +1,5 @@
 import { Link, Route, Routes } from 'react-router-dom'
+import { useAuth } from './auth/authContext.js'
 import { ProtectedRoute } from './auth/ProtectedRoute.jsx'
 import { ColaProvider } from './components/cola/ColaProvider.jsx'
 import { Layout } from './components/Layout.jsx'
@@ -10,11 +11,17 @@ import ArtistaPerfilPage from './pages/artista/ArtistaPerfilPage.jsx'
 import ArtistaTopCancionesPage from './pages/artista/ArtistaTopCancionesPage.jsx'
 import CrearCancionPage from './pages/artista/CrearCancionPage.jsx'
 import MisCancionesPage from './pages/artista/MisCancionesPage.jsx'
+import InicioOyentePage from './pages/oyente/InicioOyentePage.jsx'
 import DiagnosticoHttpPage from './pages/diagnostico/DiagnosticoHttpPage.jsx'
 import LoginPage from './pages/login/LoginPage.jsx'
 import ReproductorPage from './pages/reproductor/ReproductorPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import SinPermisoPage from './pages/SinPermisoPage.jsx'
+
+function Inicio() {
+  const { rol } = useAuth()
+  return rol === 'OYENTE' ? <InicioOyentePage /> : <Portada />
+}
 
 function Portada() {
   return (
@@ -41,7 +48,7 @@ export default function App() {
     <ColaProvider>
     <Routes>
       <Route element={<Layout />}>
-        <Route path={ROUTES.home} element={<Portada />} />
+        <Route path={ROUTES.home} element={<Inicio />} />
         <Route path={ROUTES.login} element={<LoginPage />} />
         <Route path={ROUTES.diagnostico} element={<DiagnosticoHttpPage />} />
         <Route path={ROUTES.sinPermiso} element={<SinPermisoPage />} />

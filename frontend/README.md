@@ -57,7 +57,7 @@ src/
 │   └── server/               # ServerGate: despierta el backend antes de mostrar la app (A9)
 ├── services/                 # Una función por endpoint
 │   ├── http.js               # authRequest (Bearer) y leerClaims (JWT)
-│   ├── generos.js · artistas.js · canciones.js · cuentas.js · reproducciones.js
+│   ├── generos.js · artistas.js · canciones.js · cuentas.js · reproducciones.js · recomendaciones.js
 ├── pages/
 │   ├── admin/                # Géneros, artistas y cuentas (A6, A7, A8) + admin.css compartido
 │   ├── artista/              # Perfil, top, crear y mis canciones (A2–A5) + CancionForm
@@ -108,6 +108,18 @@ Incluye botón reproducir/pausar, barra de progreso con búsqueda (`seekTo`), ti
 
 **Registro de reproducciones (N5):** la página `/reproductor` llama a `POST /api/reproducciones` (solo OYENTE) mediante `services/reproducciones.js` al **terminar la canción** (`onFin`, `completada: true`) o al **cambiar de pista / salir** (`onInterrumpida`, `completada: false`), enviando los segundos escuchados convertidos a minutos con `aMinutos` (2 decimales). El `id_usuario` sale del JWT y nunca se envía. Si la canción ya terminó, el cambio de pista no duplica el registro.
 
+## Inicio del oyente (N7)
+
+Con sesión OYENTE la ruta `/` muestra "Para ti": las recomendaciones de
+`GET /api/recomendaciones/me?limit=10` (`services/recomendaciones.js`) en
+tarjetas con miniatura de YouTube, artista, género y duración. Cada
+tarjeta alimenta la cola (N6): "Reproducir" salta a la pista y "Encolar"
+la añade; "Reproducir todo" y "Encolar todas" cargan la lista completa.
+Las canciones sin `youtubeId` muestran "Sin video disponible" y su botón
+de reproducir se deshabilita. Otros roles y visitantes siguen viendo la
+portada. La app ya ocupa el ancho completo del navegador (`#root` sin el
+límite de 1126px de la plantilla).
+
 ## Cola y mini-player (N6)
 
 `ColaProvider` (encima de las rutas) guarda la cola y la pista actual; el
@@ -132,7 +144,7 @@ React Router 7 con `BrowserRouter`; Cloudflare sirve `index.html` en enlaces pro
 
 | Ruta | Qué muestra | Rol |
 |---|---|---|
-| `/` | Portada | público |
+| `/` | Inicio por rol: recomendaciones para OYENTE (N7); portada para el resto | público |
 | `/login` | Formulario de inicio de sesión (N2) | público |
 | `/diagnostico` | Diagnóstico del cliente HTTP (N1) | público |
 | `/403` | Pantalla "Sin permiso" | público |
