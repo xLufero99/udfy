@@ -44,10 +44,14 @@ export function VistaPreviaPublica() {
                 type="button"
                 className={activa ? 'ui-btn' : 'ui-btn ui-btn--primary'}
                 aria-pressed={activa}
-                aria-label={`${activa ? 'Cerrar vista previa de' : 'Escuchar 30 segundos de'} ${cancion.titulo}`}
                 onClick={() => setActivaId(activa ? null : cancion.id)}
               >
+                {/* El nombre accesible empieza por el texto visible (control por voz) y añade la canción. */}
                 {activa ? 'Cerrar' : 'Escuchar 30 s'}
+                <span className="ui-sr-only">
+                  {activa ? ' la vista previa de ' : ' de '}
+                  {cancion.titulo}
+                </span>
               </button>
               {activa && (
                 <div className="vp-reproductor">

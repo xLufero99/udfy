@@ -8,7 +8,7 @@ import { CANCIONES, CUENTAS, iniciarSesionComo, pagina, simularApi } from './api
  * que ninguna pantalla tenga scroll horizontal.
  */
 const PANTALLAS = [
-  { ruta: '/', titulo: 'UDfy' },
+  { ruta: '/', titulo: 'Bienvenido a UDfy' },
   { ruta: '/login', titulo: 'Iniciar sesión' },
   { ruta: '/registro/oyente', titulo: 'Crear cuenta de oyente' },
   { ruta: '/registro/artista' },
@@ -22,6 +22,7 @@ const PANTALLAS = [
   { ruta: '/generos', rol: 'OYENTE', titulo: 'Explorar géneros' },
   { ruta: '/artistas', rol: 'OYENTE', titulo: 'Explorar artistas' },
   { ruta: '/', rol: 'OYENTE', titulo: 'Para ti' },
+  { ruta: '/buscar?q=rock', rol: 'OYENTE', titulo: 'Buscar' },
   { ruta: '/reportes', rol: 'ANALISTA', titulo: 'Reportes' },
 ]
 

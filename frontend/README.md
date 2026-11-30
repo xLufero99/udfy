@@ -71,6 +71,7 @@ src/
 │   ├── admin/                # Géneros, artistas y cuentas (A6, A7, A8) + admin.css compartido
 │   ├── artista/              # Perfil, top, crear y mis canciones (A2–A5) + CancionForm
 │   ├── login/ · registro/    # Login (D3) y registro de oyente y artista (D4, D5)
+│   ├── landing/ · busqueda/  # Portada de bienvenida con vista previa y resultados de búsqueda (D10)
 │   ├── oyente/               # Inicio "Para ti" (N7), historial (N8) y perfil del oyente (D6)
 │   ├── generos/ · artistas/  # Explorar géneros (D7) y artistas con su detalle (D8)
 │   ├── analista/             # Dashboard de reportes (N9)
@@ -179,7 +180,8 @@ React Router 7 con `BrowserRouter`; Cloudflare sirve `index.html` en enlaces pro
 
 | Ruta | Qué muestra | Rol |
 |---|---|---|
-| `/` | Inicio por rol: recomendaciones para OYENTE (N7); portada para el resto | público |
+| `/` | Inicio por rol: recomendaciones para OYENTE (N7); landing con búsqueda y vista previa de 30 s para el resto (D10) | público |
+| `/buscar?q=` | Resultados de búsqueda de artistas y géneros, filtrados en el navegador (D10) | autenticado |
 | `/login` | Formulario de inicio de sesión (N2) | público |
 | `/diagnostico` | Diagnóstico del cliente HTTP (N1) | público |
 | `/403` | Pantalla "Sin permiso" | público |
@@ -276,7 +278,8 @@ npx playwright show-report        # informe HTML con trazas de los fallos
 | `e2e/artista.spec.js` | Mis canciones (lista, editar, vacío, reintentar), crear canción (validación del link de YouTube, foco y cuerpo enviado), perfil y top |
 | `e2e/admin.spec.js` | Crear género y duplicado (409), eliminar artista con el 409 en el modal, cambiar rol de una cuenta |
 | `e2e/oyente.spec.js` | Inicio "Para ti", explorar géneros y artistas hasta el detalle, dashboard del analista |
-| `e2e/accesibilidad.spec.js` | axe-core en 15 pantallas por rol, sin scroll horizontal y login solo con teclado |
+| `e2e/landing.spec.js` | Landing para visitante y con sesión, vista previa de 30 s (un reproductor a la vez), búsqueda sin sesión → login, resultados por nombre/país/género sin tildes y estado vacío |
+| `e2e/accesibilidad.spec.js` | axe-core en 16 pantallas por rol, sin scroll horizontal y login solo con teclado |
 
 Cada prueba corre en tres proyectos: **escritorio**, **móvil** (Pixel 7) y **modo oscuro** (solo accesibilidad).
 
@@ -325,4 +328,4 @@ Checklist aplicado en los componentes y páginas existentes; síguelo en las nue
 
 - **`services/http.js` es una fachada:** `authRequest` y `leerClaims` delegan en `api.js` y `auth/token.js`; el token vive en un solo sitio (`auth/token.js`).
 - **Registro de artista:** `GET /api/generos` exige token, así que un visitante no puede cargar los géneros en el registro (ver la guía).
-- **Landing y búsqueda (D10):** aún sin mergear; cuando entre, añade sus pruebas en `e2e/` y la pantalla a la lista de `e2e/accesibilidad.spec.js`.
+- **Pantallas nuevas:** añade sus pruebas en `e2e/` y la ruta a la lista `PANTALLAS` de `e2e/accesibilidad.spec.js`.
