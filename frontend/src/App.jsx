@@ -1,4 +1,4 @@
-import { Link, Route, Routes } from 'react-router-dom'
+import { Route, Routes } from 'react-router-dom'
 import { useAuth } from './auth/authContext.js'
 import { ProtectedRoute } from './auth/ProtectedRoute.jsx'
 import { ColaProvider } from './components/cola/ColaProvider.jsx'
@@ -26,31 +26,13 @@ import RegistroArtistaPage from './pages/registro/RegistroArtistaPage.jsx'
 import GenerosPage from './pages/generos/GenerosPage.jsx'
 import ArtistasPage from './pages/artistas/ArtistasPage.jsx'
 import ArtistaDetallePage from './pages/artistas/ArtistaDetallePage.jsx'
+import LandingPage from './pages/landing/LandingPage.jsx'
+import BusquedaPage from './pages/busqueda/BusquedaPage.jsx'
 
 
 function Inicio() {
   const { rol } = useAuth()
-  return rol === 'OYENTE' ? <InicioOyentePage /> : <Portada />
-}
-
-function Portada() {
-  return (
-    <section className="shell-hero">
-      <h1>UDfy</h1>
-      <p>
-        Plataforma de streaming musical de la Universidad Distrital. El frontend consume la API REST
-        desplegada en Railway.
-      </p>
-      <div className="shell-hero__acciones">
-        <Link className="ui-btn" to={ROUTES.diagnostico}>
-          Ver el cliente HTTP
-        </Link>
-        <Link className="ui-btn" to={ROUTES.login}>
-          Iniciar sesión
-        </Link>
-      </div>
-    </section>
-  )
+  return rol === 'OYENTE' ? <InicioOyentePage /> : <LandingPage />
 }
 
 export default function App() {
@@ -73,6 +55,7 @@ export default function App() {
           <Route path={ROUTES.generoCanciones} element={<GenerosPage />} />
           <Route path={ROUTES.artistas} element={<ArtistasPage />} />
           <Route path={ROUTES.artistaDetalle} element={<ArtistaDetallePage />} />
+          <Route path={ROUTES.buscar} element={<BusquedaPage />} />
         </Route>
 
         <Route element={<ProtectedRoute roles={['OYENTE']} />}>

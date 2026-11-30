@@ -33,3 +33,16 @@ export function formatearNumero(n) {
 export function miniaturaYoutube(youtubeId) {
   return youtubeId ? `https://i.ytimg.com/vi/${youtubeId}/mqdefault.jpg` : ''
 }
+
+/** 3.52 (minutos decimales) → "3 min 31 s" · 0.5 → "30 s" · 125.5 → "2 h 5 min" */
+export function formatearMinutos(minutos) {
+  const m = Number(minutos)
+  if (!Number.isFinite(m) || m < 0) return ''
+  const total = Math.round(m * 60)
+  const horas = Math.floor(total / 3600)
+  const min = Math.floor((total % 3600) / 60)
+  const seg = total % 60
+  if (horas > 0) return `${horas} h ${min} min`
+  if (min > 0) return seg > 0 ? `${min} min ${seg} s` : `${min} min`
+  return `${seg} s`
+}

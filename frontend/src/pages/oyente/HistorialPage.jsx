@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AsyncContent, EmptyState, Pagination, SkeletonList } from '../../components/ui'
 import { miHistorial } from '../../services/reproducciones.js'
-import { formatearFechaHora } from '../../utils/format.js'
+import { formatearFechaHora, formatearMinutos } from '../../utils/format.js'
 import './historial.css'
 
 const PAGE_SIZE = 10
@@ -89,7 +89,7 @@ export default function HistorialPage() {
                   </span>
                 </div>
                 <div className="his-datos">
-                  <span className="his-minutos">{fila.minutosReproducidos} min</span>
+                  <span className="his-minutos">{formatearMinutos(fila.minutosReproducidos)}</span>
                   <span className={`his-badge ${fila.completada ? 'his-badge--ok' : 'his-badge--parcial'}`}>
                     {fila.completada ? 'Completada' : 'Incompleta'}
                   </span>
@@ -98,7 +98,7 @@ export default function HistorialPage() {
             ))}
           </ul>
           <p className="his-resumen">
-            {totalMinutos} min reproducidos en esta página
+            {formatearMinutos(totalMinutos)} reproducidos en esta página
           </p>
           <Pagination page={pageData} onPageChange={(p) => recargar(p)} disabled={cargando} />
         </AsyncContent>
