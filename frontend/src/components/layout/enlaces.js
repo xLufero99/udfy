@@ -9,7 +9,10 @@ export const ENLACES_PUBLICOS = [
 export const ENLACES_COMUNES = [{ to: ROUTES.reproductor, etiqueta: 'Reproductor' }]
 
 export const ENLACES_POR_ROL = {
-  OYENTE: [{ to: ROUTES.historial, etiqueta: 'Historial' }],
+    OYENTE: [
+    { to: ROUTES.perfilOyente, etiqueta: 'Mi perfil' },
+    { to: ROUTES.historial, etiqueta: 'Historial' },
+  ],
   ARTISTA: [
     { to: ROUTES.perfilArtista, etiqueta: 'Mi perfil' },
     { to: ROUTES.misCanciones, etiqueta: 'Mis canciones' },
