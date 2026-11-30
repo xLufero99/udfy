@@ -5,7 +5,7 @@ test.describe('Arranque y navegación', () => {
   test('la portada carga cuando el servidor responde', async ({ page }) => {
     await simularApi(page)
     await page.goto('/')
-    await expect(page.getByRole('heading', { level: 1, name: 'UDfy' })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1, name: 'Bienvenido a UDfy' })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Iniciar sesión' }).first()).toBeVisible()
   })
 
@@ -17,7 +17,7 @@ test.describe('Arranque y navegación', () => {
     await page.goto('/')
     await expect(page.getByRole('heading', { name: 'Despertando el servidor…' })).toBeVisible()
     despierto = true
-    await expect(page.getByRole('heading', { level: 1, name: 'UDfy' })).toBeVisible({ timeout: 15_000 })
+    await expect(page.getByRole('heading', { level: 1, name: 'Bienvenido a UDfy' })).toBeVisible({ timeout: 15_000 })
   })
 
   test('una ruta inexistente muestra la página 404', async ({ page }) => {
