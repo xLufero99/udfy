@@ -21,6 +21,7 @@ export const ROUTES = {
   generoCanciones: '/genero/:idGenero/canciones',
   artistas: '/artistas',
   artistaDetalle: '/artistas/:idArtista',
+  buscar: '/buscar',
 }
 
 /** Ruta concreta de las canciones de un género: /genero/3/canciones */
@@ -31,4 +32,9 @@ export function rutaCancionesGenero(idGenero) {
 /** Ruta concreta del detalle de un artista: /artistas/3 */
 export function rutaArtista(idArtista) {
   return `/artistas/${idArtista}`
+}
+
+/** Ruta de resultados de búsqueda: /buscar?q=rock */
+export function rutaBusqueda(consulta) {
+  return `/buscar?q=${encodeURIComponent(consulta)}`
 }

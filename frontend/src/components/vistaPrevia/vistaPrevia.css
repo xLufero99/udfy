@@ -1,0 +1,119 @@
+/* D10 · Vista previa de 30 segundos. Prefijo "vp-". */
+
+.vp-seccion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  text-align: left;
+}
+
+.vp-seccion h2,
+.vp-seccion p {
+  margin: 0;
+}
+
+.vp-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vp-tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.vp-tarjeta > .ui-btn {
+  margin: 0 var(--space-4);
+}
+
+.vp-miniatura {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--border);
+}
+
+.vp-cuerpo {
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--space-4);
+}
+
+.vp-nombre {
+  font-weight: 600;
+  color: var(--text-h);
+  overflow-wrap: anywhere;
+}
+
+.vp-artista {
+  font-size: 14px;
+}
+
+.vp-reproductor {
+  padding: 0 var(--space-4);
+}
+
+.vp-bloque {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.vp-marco {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  background: #000;
+  pointer-events: none;
+}
+
+.vp-marco[data-estado='cargando'] {
+  background: var(--border);
+}
+
+.vp-lienzo,
+.vp-marco iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.vp-controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.vp-progreso {
+  flex: 1;
+  min-width: 100px;
+  height: 8px;
+  accent-color: var(--accent);
+}
+
+.vp-tiempo {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.vp-fin a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+}
