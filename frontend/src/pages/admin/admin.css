@@ -86,7 +86,7 @@
 
 .adm-field-error {
   font-size: 13px;
-  color: #e5484d;
+  color: var(--danger-text);
   margin: 0;
 }
 
@@ -173,7 +173,7 @@
 }
 
 .ui-btn--danger-outline {
-  color: #e5484d;
+  color: var(--danger-text);
   border-color: rgba(229, 72, 77, 0.5);
 }
 
@@ -223,7 +223,6 @@
 .adm-muted {
   font-size: 14px;
   color: var(--text);
-  opacity: 0.8;
 }
 
 .adm-tag {

@@ -153,7 +153,7 @@ export default function LoginPage() {
                 className="ui-btn lgn-ver"
                 onClick={() => setVerPassword((v) => !v)}
                 aria-pressed={verPassword}
-                aria-label={verPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                aria-label={verPassword ? 'Ocultar contraseña' : 'Ver contraseña'}
               >
                 {verPassword ? 'Ocultar' : 'Ver'}
               </button>

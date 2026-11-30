@@ -5,6 +5,15 @@ import { CANCION_VACIA, FECHA_MIN } from './cancionFormulario.js'
 import '../admin/admin.css'
 import './artista.css'
 
+/** [clave del error, sufijo del id del campo] en el orden en que aparecen en pantalla. */
+const ORDEN_CAMPOS = [
+  ['titulo', 'titulo'],
+  ['idGenero', 'genero'],
+  ['fechaLanzamiento', 'fecha'],
+  ['duracion', 'minutos'],
+  ['youtubeLink', 'youtube'],
+]
+
 function validar(form) {
   const e = {}
   if (!form.titulo.trim()) e.titulo = 'Escribe el título.'
@@ -71,8 +80,9 @@ export default function CancionForm({
     const nuevos = validar(form)
     setErrores(nuevos)
     if (Object.keys(nuevos).length) {
-      const primero = document.querySelector(`#${idForm} [aria-invalid="true"]`)
-      primero?.focus()
+      // aria-invalid aún no está pintado en este momento: se enfoca por el orden visual de los campos.
+      const primero = ORDEN_CAMPOS.find(([clave]) => nuevos[clave])
+      if (primero) document.getElementById(`${idForm}-${primero[1]}`)?.focus()
       return
     }
     setEnviando(true)
