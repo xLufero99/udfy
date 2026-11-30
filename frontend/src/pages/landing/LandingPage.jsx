@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../../auth/authContext.js'
 import { BarraBusqueda } from '../../components/busqueda/BarraBusqueda.jsx'
 import { ROUTES } from '../../rutas.js'
-import { VistaPreviaPublica } from '../../components/vistaprevia/VistaPreviaPublica.jsx'
+import { VistaPreviaPublica } from '../../components/vistaPrevia/VistaPreviaPublica.jsx'
 import './landing.css'
 
 const BENEFICIOS = [
