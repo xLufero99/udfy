@@ -5,6 +5,7 @@ import { Button, Input, useToast } from '../../components/ui'
 import { ROUTES } from '../../rutas.js'
 import { mensajeErrorRegistro, registrarOyente } from '../../services/registro.js'
 import { VALIDADORES } from './validacionRegistro.js'
+import SelectPais from './SelectPais.jsx'
 import './registro.css'
 
 const FORMULARIO_VACIO = { nombre: '', email: '', password: '', pais: '', edad: '' }
@@ -100,20 +101,26 @@ export default function RegistroOyentePage() {
         <p className="reg-subtitulo">Todos los campos son obligatorios.</p>
 
         <form ref={refFormulario} onSubmit={onSubmit} noValidate aria-busy={enviando}>
-          {CAMPOS.map(({ name, type = 'text', ...resto }) => (
-            <Input
-              key={name}
-              {...resto}
-              name={name}
-              type={name === 'password' && verPassword ? 'text' : type}
-              value={datos[name]}
-              error={errores[name]}
-              onChange={alCambiar}
-              onBlur={alSalir}
-              disabled={enviando}
-              required
-            />
-          ))}
+            {CAMPOS.map(({ name, type = 'text', ...resto }) => {
+            const comunes = {
+              ...resto,
+              name,
+              value: datos[name],
+              error: errores[name],
+              onChange: alCambiar,
+              onBlur: alSalir,
+              disabled: enviando,
+              required: true,
+            }
+            if (name === 'pais') return <SelectPais key={name} {...comunes} />
+            return (
+              <Input
+                key={name}
+                {...comunes}
+                type={name === 'password' && verPassword ? 'text' : type}
+              />
+            )
+          })}
 
           <label className="reg-ver">
             <input
