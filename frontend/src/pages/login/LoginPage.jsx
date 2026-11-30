@@ -176,7 +176,8 @@ export default function LoginPage() {
           </button>
         </form>
         <p className="lgn-registro">
-          ¿No tienes cuenta? <Link to={ROUTES.registroOyente}>Regístrate como oyente</Link>
+          ¿No tienes cuenta? <Link to={ROUTES.registroOyente}>Regístrate como oyente</Link> o{' '}
+          <Link to={ROUTES.registroArtista}>como artista</Link>
         </p>
       </section>
     </main>

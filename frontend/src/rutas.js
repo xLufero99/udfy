@@ -15,4 +15,5 @@ export const ROUTES = {
   cuentas: '/cuentas',
   diseno: '/diseno',
   registroOyente: '/registro/oyente',
+  registroArtista: '/registro/artista',
 }

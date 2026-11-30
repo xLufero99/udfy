@@ -21,6 +21,7 @@ import NotFoundPage from './pages/NotFoundPage.jsx'
 import SinPermisoPage from './pages/SinPermisoPage.jsx'
 import DisenoPage from './pages/diseno/DisenoPage.jsx'
 import RegistroOyentePage from './pages/registro/RegistroOyentePage.jsx'
+import RegistroArtistaPage from './pages/registro/RegistroArtistaPage.jsx'
 
 function Inicio() {
   const { rol } = useAuth()
@@ -58,6 +59,7 @@ export default function App() {
         <Route path={ROUTES.sinPermiso} element={<SinPermisoPage />} />
         <Route path={ROUTES.diseno} element={<DisenoPage />} />
         <Route path={ROUTES.registroOyente} element={<RegistroOyentePage />} />
+        <Route path={ROUTES.registroArtista} element={<RegistroArtistaPage />} />
 
         <Route element={<ProtectedRoute />}>
           <Route path={ROUTES.reproductor} element={<ReproductorPage />} />
