@@ -13,6 +13,7 @@ import CrearCancionPage from './pages/artista/CrearCancionPage.jsx'
 import MisCancionesPage from './pages/artista/MisCancionesPage.jsx'
 import InicioOyentePage from './pages/oyente/InicioOyentePage.jsx'
 import HistorialPage from './pages/oyente/HistorialPage.jsx'
+import PerfilOyentePage from './pages/oyente/PerfilOyentePage.jsx'
 import DashboardReportesPage from './pages/analista/DashboardReportesPage.jsx'
 import DiagnosticoHttpPage from './pages/diagnostico/DiagnosticoHttpPage.jsx'
 import LoginPage from './pages/login/LoginPage.jsx'
@@ -22,6 +23,7 @@ import SinPermisoPage from './pages/SinPermisoPage.jsx'
 import DisenoPage from './pages/diseno/DisenoPage.jsx'
 import RegistroOyentePage from './pages/registro/RegistroOyentePage.jsx'
 import RegistroArtistaPage from './pages/registro/RegistroArtistaPage.jsx'
+
 
 function Inicio() {
   const { rol } = useAuth()
@@ -60,6 +62,7 @@ export default function App() {
         <Route path={ROUTES.diseno} element={<DisenoPage />} />
         <Route path={ROUTES.registroOyente} element={<RegistroOyentePage />} />
         <Route path={ROUTES.registroArtista} element={<RegistroArtistaPage />} />
+        
 
         <Route element={<ProtectedRoute />}>
           <Route path={ROUTES.reproductor} element={<ReproductorPage />} />
@@ -67,6 +70,7 @@ export default function App() {
 
         <Route element={<ProtectedRoute roles={['OYENTE']} />}>
           <Route path={ROUTES.historial} element={<HistorialPage />} />
+          <Route path={ROUTES.perfilOyente} element={<PerfilOyentePage />} />
         </Route>
 
         <Route element={<ProtectedRoute roles={['ANALISTA', 'ADMIN']} />}>
