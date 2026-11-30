@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { TarjetaCancion } from '../../components/cancion/TarjetaCancion.jsx'
-import { AsyncContent, EmptyState, Pagination, SkeletonCards } from '../../components/ui'
+import { ListaCanciones } from '../../components/cancion/ListaCanciones.jsx'
+import { Pagination } from '../../components/ui'
 import { useConsulta } from '../../hooks/useConsulta.js'
 import { cancionesPorGenero } from '../../services/canciones.js'
 
@@ -22,31 +22,19 @@ export default function CancionesGenero({ idGenero, nombre }) {
     <section className="gen-canciones" aria-labelledby="gen-titulo-canciones">
       <h2 id="gen-titulo-canciones">Canciones de {nombre}</h2>
 
-      <AsyncContent
-        loading={cargando}
+      <ListaCanciones
+        canciones={canciones}
+        cargando={cargando}
         error={error}
-        isEmpty={canciones.length === 0}
-        onRetry={reintentar}
-        skeleton={<SkeletonCards count={POR_PAGINA / 2} label="Cargando canciones…" />}
-        empty={
-          <EmptyState
-            title={`Aún no hay canciones de ${nombre}`}
-            message="Prueba con otro género; pronto habrá más música."
-          />
-        }
+        onReintentar={reintentar}
+        encabezado={<p className="gen-total">{datos?.totalElements ?? canciones.length} canciones</p>}
+        vacio={{
+          title: `Aún no hay canciones de ${nombre}`,
+          message: 'Prueba con otro género; pronto habrá más música.',
+        }}
       >
-        <p className="gen-total">
-          {datos?.totalElements ?? canciones.length} canciones
-        </p>
-        <ul className="gen-rejilla">
-          {canciones.map((cancion) => (
-            <li key={cancion.idCancion}>
-              <TarjetaCancion cancion={cancion} />
-            </li>
-          ))}
-        </ul>
         <Pagination page={datos} onPageChange={setPagina} />
-      </AsyncContent>
+      </ListaCanciones>
     </section>
   )
 }

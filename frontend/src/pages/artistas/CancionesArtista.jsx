@@ -1,10 +1,14 @@
 import { useState } from 'react'
-import { TarjetaCancion } from '../../components/cancion/TarjetaCancion.jsx'
-import { AsyncContent, EmptyState, Pagination, SkeletonCards } from '../../components/ui'
+import { ListaCanciones } from '../../components/cancion/ListaCanciones.jsx'
+import { Pagination } from '../../components/ui'
 import { useConsulta } from '../../hooks/useConsulta.js'
 import { cancionesPorArtista } from '../../services/canciones.js'
 
 const POR_PAGINA = 12
+const SIN_CANCIONES = {
+  title: 'Aún no hay canciones',
+  message: 'Este artista todavía no ha publicado música.',
+}
 
 /** Canciones de un artista con paginación (GET /api/canciones/artista/{idArtista}). */
 export function CancionesArtista({ idArtista }) {
@@ -19,28 +23,15 @@ export function CancionesArtista({ idArtista }) {
     <section className="art-canciones" aria-labelledby="art-titulo-canciones">
       <h2 id="art-titulo-canciones">Canciones</h2>
 
-      <AsyncContent
-        loading={cargando}
+      <ListaCanciones
+        canciones={canciones}
+        cargando={cargando}
         error={error}
-        isEmpty={canciones.length === 0}
-        onRetry={reintentar}
-        skeleton={<SkeletonCards count={6} label="Cargando canciones…" />}
-        empty={
-          <EmptyState
-            title="Aún no hay canciones"
-            message="Este artista todavía no ha publicado música."
-          />
-        }
+        onReintentar={reintentar}
+        vacio={SIN_CANCIONES}
       >
-        <ul className="art-rejilla">
-          {canciones.map((cancion) => (
-            <li key={cancion.idCancion}>
-              <TarjetaCancion cancion={cancion} />
-            </li>
-          ))}
-        </ul>
         <Pagination page={datos} onPageChange={setPagina} />
-      </AsyncContent>
+      </ListaCanciones>
     </section>
   )
 }
