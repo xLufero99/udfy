@@ -21,15 +21,6 @@
   margin-top: var(--space-1);
 }
 
-.art-rejilla {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
-  gap: var(--space-4);
-  margin: 0 0 var(--space-4);
-  padding: 0;
-  list-style: none;
-}
-
 .art-volver {
   align-self: flex-start;
   color: var(--accent);

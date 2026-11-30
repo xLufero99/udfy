@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { formatearDuracion, formatearFechaCorta, miniaturaYoutube } from '../../utils/format.js'
 import { useCola } from '../cola/colaContext.js'
 import './tarjetaCancion.css'
@@ -12,10 +13,12 @@ export function TarjetaCancion({ cancion }) {
   const { actual, encolar, reproducirAhora, estaEnCola } = useCola()
   const sonando = actual?.idCancion === cancion.idCancion
   const enCola = estaEnCola(cancion.idCancion)
+  const [miniaturaFallida, setMiniaturaFallida] = useState(null)
+  const mostrarMiniatura = Boolean(cancion.youtubeId) && miniaturaFallida !== cancion.youtubeId
 
   return (
     <article className="tc-tarjeta">
-      {cancion.youtubeId ? (
+            {mostrarMiniatura ? (
         <img
           className="tc-miniatura"
           src={miniaturaYoutube(cancion.youtubeId)}
@@ -23,9 +26,12 @@ export function TarjetaCancion({ cancion }) {
           loading="lazy"
           width="320"
           height="180"
+          onError={() => setMiniaturaFallida(cancion.youtubeId)}
         />
       ) : (
-        <div className="tc-miniatura tc-miniatura--vacia">Sin video disponible</div>
+        <div className="tc-miniatura tc-miniatura--vacia">
+          {cancion.youtubeId ? 'Miniatura no disponible' : 'Sin video disponible'}
+        </div>
       )}
 
       <div className="tc-cuerpo">

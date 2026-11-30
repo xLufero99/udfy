@@ -1,0 +1,17 @@
+/* Rejilla compartida de tarjetas. Prefijo "rt-". */
+
+.rt-rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-4);
+  width: 100%;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+/* Todas las tarjetas de una fila quedan con la misma altura */
+.rt-rejilla > li > * {
+  height: 100%;
+  box-sizing: border-box;
+}

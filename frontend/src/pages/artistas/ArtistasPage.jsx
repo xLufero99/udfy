@@ -1,9 +1,14 @@
-import { TarjetaArtista } from '../../components/artista/TarjetaArtista.jsx'
-import { AsyncContent, EmptyState, SkeletonCards } from '../../components/ui'
+import { ListaArtistas } from '../../components/artista/ListaArtistas.jsx'
 import { useConsulta } from '../../hooks/useConsulta.js'
 import { listarArtistas } from '../../services/artistas.js'
 import { useGenerosPorId } from './useGenerosPorId.js'
 import './artistas.css'
+
+const SIN_ARTISTAS = {
+  icon: '🎤',
+  title: 'Todavía no hay artistas',
+  message: 'Cuando se registren, aparecerán aquí.',
+}
 
 function porNombre(a, b) {
   return a.nombre.localeCompare(b.nombre, 'es')
@@ -22,28 +27,14 @@ export default function ArtistasPage() {
         <p>Elige un artista para conocer su música.</p>
       </header>
 
-      <AsyncContent
-        loading={cargando}
+      <ListaArtistas
+        artistas={artistas}
+        generosPorId={generos}
+        cargando={cargando}
         error={error}
-        isEmpty={artistas.length === 0}
-        onRetry={reintentar}
-        skeleton={<SkeletonCards count={6} label="Cargando artistas…" />}
-        empty={
-          <EmptyState
-            icon="🎤"
-            title="Todavía no hay artistas"
-            message="Cuando se registren, aparecerán aquí."
-          />
-        }
-      >
-        <ul className="art-rejilla">
-          {artistas.map((artista) => (
-            <li key={artista.idArtista}>
-              <TarjetaArtista artista={artista} genero={generos.get(artista.idGenero)} />
-            </li>
-          ))}
-        </ul>
-      </AsyncContent>
+        onReintentar={reintentar}
+        vacio={SIN_ARTISTAS}
+      />
     </section>
   )
 }
