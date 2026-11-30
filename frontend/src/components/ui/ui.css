@@ -188,15 +188,14 @@
 }
 
 .ui-btn--danger {
-  background: #e5484d;
-  border-color: #e5484d;
+  background: #c62a2f;
+  border-color: #c62a2f;
   color: #fff;
 }
 
 .ui-btn--danger:hover:not(:disabled) {
-  background: #e5484d;
-  border-color: #e5484d;
-  filter: brightness(1.1);
+  background: #a82227;
+  border-color: #a82227;
 }
 
 /* ---------- Modal de confirmación ---------- */

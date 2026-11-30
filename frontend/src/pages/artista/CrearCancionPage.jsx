@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { AsyncContent, ErrorState, SkeletonText, useToast } from '../../components/ui'
 import { crearCancion, mensajeErrorCancion } from '../../services/canciones.js'
 import { listarGeneros } from '../../services/generos.js'
 import { leerClaims } from '../../services/http.js'
+import { ROUTES } from '../../rutas.js'
 import { miniaturaYoutube } from '../../utils/format.js'
 import CancionForm from './CancionForm.jsx'
 import '../admin/admin.css'
@@ -74,7 +76,7 @@ export default function CrearCancionPage() {
           <div>
             <p className="adm-label">“{ultimaCreada.titulo}” ya está en el catálogo.</p>
             <p className="adm-muted">
-              Puedes crear otra o <a href="/mis-canciones">ver tus canciones</a>.
+              Puedes crear otra o <Link to={ROUTES.misCanciones}>ver tus canciones</Link>.
             </p>
           </div>
         </div>

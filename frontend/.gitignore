@@ -28,3 +28,8 @@ dist-ssr
 # Panel de pruebas local (Esto solo es algo que use para ver si no me eche algo jsjs)
 /pruebas.html
 /src/pruebas/
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/

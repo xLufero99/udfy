@@ -184,7 +184,7 @@ export default function AdminCuentasPage() {
                 className="ui-btn adm-input-group__btn"
                 onClick={() => setVerPassword((v) => !v)}
                 aria-pressed={verPassword}
-                aria-label={verPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                aria-label={verPassword ? 'Ocultar contraseña' : 'Ver contraseña'}
               >
                 {verPassword ? 'Ocultar' : 'Ver'}
               </button>
@@ -262,7 +262,7 @@ export default function AdminCuentasPage() {
                           setCambio({ cuenta, nuevoRol: otroRol })
                           setErrorCambio('')
                         }}
-                        aria-label={`Cambiar ${cuenta.email} a ${otroRol}`}
+                        aria-label={`Cambiar a ${otroRol} la cuenta ${cuenta.email}`}
                       >
                         Cambiar a {otroRol}
                       </button>

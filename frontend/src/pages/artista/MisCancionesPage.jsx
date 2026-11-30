@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { AsyncContent, EmptyState, ErrorState, Pagination, SkeletonList, useToast } from '../../components/ui'
 import { actualizarCancion, cancionesPorArtista, mensajeErrorCancion } from '../../services/canciones.js'
 import { listarGeneros } from '../../services/generos.js'
 import { leerClaims } from '../../services/http.js'
+import { ROUTES } from '../../rutas.js'
 import { formatearDuracion, formatearFechaCorta, miniaturaYoutube } from '../../utils/format.js'
 import CancionForm from './CancionForm.jsx'
 import { cancionAFormulario } from './cancionFormulario.js'
@@ -94,9 +96,9 @@ export default function MisCancionesPage() {
           <h1>Mis canciones</h1>
           <p>Revisa y edita las canciones que has publicado.</p>
         </div>
-        <a className="ui-btn ui-btn--primary art-link-btn" href="/cancion/nueva">
+        <Link className="ui-btn ui-btn--primary art-link-btn" to={ROUTES.nuevaCancion}>
           + Nueva canción
-        </a>
+        </Link>
       </header>
 
       {editando && (
@@ -136,9 +138,9 @@ export default function MisCancionesPage() {
               title="Aún no has publicado canciones"
               message="Sube tu primera canción con un link de YouTube."
               action={
-                <a className="ui-btn ui-btn--primary art-link-btn" href="/cancion/nueva">
+                <Link className="ui-btn ui-btn--primary art-link-btn" to={ROUTES.nuevaCancion}>
                   Publicar canción
-                </a>
+                </Link>
               }
             />
           }
