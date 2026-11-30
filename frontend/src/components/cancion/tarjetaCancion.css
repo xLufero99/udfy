@@ -1,0 +1,73 @@
+/* Tarjeta de canción. Prefijo "tc-". */
+
+.tc-tarjeta {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+
+.tc-miniatura {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--code-bg);
+}
+
+.tc-miniatura--vacia {
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+}
+
+.tc-cuerpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-4) var(--space-2);
+}
+
+.tc-titulo {
+  margin: 0;
+  font: 700 18px/1.25 var(--heading);
+  color: var(--text-h);
+  overflow-wrap: anywhere;
+}
+
+.tc-artista {
+  margin: 0;
+}
+
+.tc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-1) 0 0;
+  font-size: 14px;
+}
+
+.tc-chip {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tc-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4) var(--space-4);
+}
+
+.tc-acciones > * {
+  flex: 1 1 110px;
+}

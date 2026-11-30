@@ -1,0 +1,52 @@
+/* Géneros y canciones por género (D7). Prefijo "gen-". */
+
+.gen-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4);
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.gen-cabecera h1,
+.gen-cabecera p {
+  margin: 0;
+}
+
+.gen-cabecera p {
+  margin-top: var(--space-1);
+}
+
+.gen-canciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.gen-canciones h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.gen-total {
+  margin: 0;
+  font-size: 15px;
+}
+
+.gen-rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-4);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 480px) {
+  .gen-page {
+    padding: var(--space-4) 12px;
+  }
+}

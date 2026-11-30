@@ -6,7 +6,10 @@ export const ENLACES_PUBLICOS = [
   { to: ROUTES.diagnostico, etiqueta: 'Cliente HTTP' },
 ]
 
-export const ENLACES_COMUNES = [{ to: ROUTES.reproductor, etiqueta: 'Reproductor' }]
+export const ENLACES_COMUNES = [
+  { to: ROUTES.reproductor, etiqueta: 'Reproductor' },
+  { to: ROUTES.generos, etiqueta: 'Explorar géneros', exacto: true },
+]
 
 export const ENLACES_POR_ROL = {
     OYENTE: [

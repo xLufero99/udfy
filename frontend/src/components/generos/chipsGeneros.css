@@ -1,0 +1,40 @@
+/* Chips de géneros. Prefijo "cg-". */
+
+.cg-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cg-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text-h);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cg-chip:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+}
+
+.cg-chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.cg-chip--activo,
+.cg-chip--activo:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
