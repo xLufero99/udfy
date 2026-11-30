@@ -1,0 +1,65 @@
+/* Tarjeta de artista. Prefijo "ta-". */
+
+.ta-tarjeta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 100%;
+  padding: var(--space-4);
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  text-align: left;
+  text-decoration: none;
+}
+
+.ta-tarjeta:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+}
+
+.ta-tarjeta:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ta-avatar {
+  display: grid;
+  flex: 0 0 56px;
+  height: 56px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 700 22px var(--heading);
+}
+
+.ta-datos {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.ta-nombre {
+  color: var(--text-h);
+  font: 700 18px/1.25 var(--heading);
+  overflow-wrap: anywhere;
+}
+
+.ta-pais {
+  color: var(--text);
+  font-size: 15px;
+}
+
+.ta-genero {
+  padding: 2px 10px;
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  color: var(--text-h);
+  font-size: 13px;
+  font-weight: 600;
+}

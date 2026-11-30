@@ -9,6 +9,7 @@ export const ENLACES_PUBLICOS = [
 export const ENLACES_COMUNES = [
   { to: ROUTES.reproductor, etiqueta: 'Reproductor' },
   { to: ROUTES.generos, etiqueta: 'Explorar géneros', exacto: true },
+  { to: ROUTES.artistas, etiqueta: 'Explorar artistas', exacto: true },
 ]
 
 export const ENLACES_POR_ROL = {

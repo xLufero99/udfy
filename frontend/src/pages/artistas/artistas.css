@@ -1,0 +1,92 @@
+/* D8 · Listado y detalle de artistas. Prefijo "art-". */
+
+.art-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4);
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.art-cabecera h1,
+.art-cabecera p,
+.art-ficha h1 {
+  margin: 0;
+}
+
+.art-cabecera p {
+  margin-top: var(--space-1);
+}
+
+.art-rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-4);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.art-volver {
+  align-self: flex-start;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.art-ficha {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--bg);
+  overflow-wrap: anywhere;
+}
+
+.art-datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  margin: 0;
+}
+
+.art-datos dt {
+  font-size: 13px;
+}
+
+.art-datos dd {
+  margin: 0;
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.art-canciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.art-canciones h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+@media (max-width: 480px) {
+  .art-page {
+    padding: var(--space-4) 12px;
+  }
+
+  .art-ficha {
+    padding: var(--space-4);
+  }
+
+  .art-cabecera h1,
+  .art-ficha h1 {
+    font-size: 32px;
+  }
+}

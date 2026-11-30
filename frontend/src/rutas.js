@@ -19,9 +19,16 @@ export const ROUTES = {
   perfilOyente: '/mi-perfil',
   generos: '/generos',
   generoCanciones: '/genero/:idGenero/canciones',
+  artistas: '/artistas',
+  artistaDetalle: '/artistas/:idArtista',
 }
 
 /** Ruta concreta de las canciones de un género: /genero/3/canciones */
 export function rutaCancionesGenero(idGenero) {
   return `/genero/${idGenero}/canciones`
+}
+
+/** Ruta concreta del detalle de un artista: /artistas/3 */
+export function rutaArtista(idArtista) {
+  return `/artistas/${idArtista}`
 }

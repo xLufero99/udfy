@@ -24,6 +24,8 @@ import DisenoPage from './pages/diseno/DisenoPage.jsx'
 import RegistroOyentePage from './pages/registro/RegistroOyentePage.jsx'
 import RegistroArtistaPage from './pages/registro/RegistroArtistaPage.jsx'
 import GenerosPage from './pages/generos/GenerosPage.jsx'
+import ArtistasPage from './pages/artistas/ArtistasPage.jsx'
+import ArtistaDetallePage from './pages/artistas/ArtistaDetallePage.jsx'
 
 
 function Inicio() {
@@ -69,6 +71,8 @@ export default function App() {
           <Route path={ROUTES.reproductor} element={<ReproductorPage />} />
           <Route path={ROUTES.generos} element={<GenerosPage />} />
           <Route path={ROUTES.generoCanciones} element={<GenerosPage />} />
+          <Route path={ROUTES.artistas} element={<ArtistasPage />} />
+          <Route path={ROUTES.artistaDetalle} element={<ArtistaDetallePage />} />
         </Route>
 
         <Route element={<ProtectedRoute roles={['OYENTE']} />}>
